@@ -19,7 +19,6 @@ android {
         targetSdk = BuildConfig.TARGET_SDK_VERSION
         versionCode = ReleaseConfig.VERSION_CODE
         versionName = ReleaseConfig.VERSION_NAME
-
         testInstrumentationRunner = TestBuildConfig.TEST_INSTRUMENTATION_RUNNER
     }
 
