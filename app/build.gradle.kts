@@ -1,22 +1,24 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.compose)
+    id(BuildPlugins.KOTLIN_COMPOSE)
+    id(BuildPlugins.ANDROID_APPLICATION)
 }
 
 android {
-    namespace = "com.aqube.masterarchitecture"
+    namespace = BuildConfig.APP_ID
     compileSdk {
-        version = release(37)
+        version = release(BuildConfig.COMPILE_SDK_VERSION) {
+            minorApiLevel = BuildConfig.COMPILE_SDK_MINOR_VERSION
+        }
     }
 
     defaultConfig {
-        applicationId = "com.aqube.masterarchitecture"
-        minSdk = 24
-        targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        applicationId =  BuildConfig.APP_ID
+        minSdk = BuildConfig.MIN_SDK_VERSION
+        targetSdk = BuildConfig.TARGET_SDK_VERSION
+        versionCode = ReleaseConfig.VERSION_CODE
+        versionName = ReleaseConfig.VERSION_NAME
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = TestBuildConfig.TEST_INSTRUMENTATION_RUNNER
     }
 
     buildTypes {
@@ -36,19 +38,19 @@ android {
 }
 
 dependencies {
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    testImplementation(libs.junit)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
-    debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
+    implementation(Dependencies.ANDROIDX_ACTIVITY_COMPOSE)
+    implementation(Dependencies.ANDROIDX_COMPOSE_MATERIAL3)
+    implementation(Dependencies.ANDROIDX_COMPOSE_UI)
+    implementation(Dependencies.ANDROIDX_COMPOSE_UI_GRAPHICS)
+    implementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING_PREVIEW)
+    implementation(Dependencies.ANDROIDX_CORE_KTX)
+    implementation(Dependencies.ANDROIDX_LIFECYCLE_RUNTIME_KTX)
+    testImplementation(TestDependencies.JUNIT)
+    androidTestImplementation(platform(TestDependencies.ANDROIDX_COMPOSE_BOM))
+    androidTestImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_JUNIT4)
+    androidTestImplementation(TestDependencies.ANDROIDX_ESPRESSO_CORE)
+    androidTestImplementation(TestDependencies.ANDROIDX_JUNIT)
+    debugImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_MANIFEST)
+    debugImplementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
 }
