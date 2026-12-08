@@ -15,7 +15,6 @@ sealed class Build {
         override val isShrinkResources = false
         override val isDebuggable = true
         override val enableUnitTestCoverage = true
-        override val isOptimizationEnabled = false
     }
 
     object ReleaseExternalQA : Build() {
@@ -25,7 +24,6 @@ sealed class Build {
         override val isShrinkResources = false
         override val isDebuggable = false
         override val enableUnitTestCoverage = true
-        override val isOptimizationEnabled = false
     }
 
     object Release : Build() {

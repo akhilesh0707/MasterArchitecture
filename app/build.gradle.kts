@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId =  BuildConfig.APP_ID
+        applicationId = BuildConfig.APP_ID
         minSdk = BuildConfig.MIN_SDK_VERSION
         targetSdk = BuildConfig.TARGET_SDK_VERSION
         versionCode = ReleaseConfig.VERSION_CODE
@@ -22,10 +22,36 @@ android {
     }
 
     buildTypes {
-        release {
+        getByName(BuildTypes.RELEASE) {
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            isMinifyEnabled = Build.Release.isMinifyEnabled
+            enableUnitTestCoverage = Build.Release.enableUnitTestCoverage
+            isShrinkResources = Build.Release.isShrinkResources
+            isDebuggable = Build.Release.isDebuggable
             optimization {
-                enable = false
+                enable = Build.Release.isOptimizationEnabled
             }
+        }
+        getByName(BuildTypes.DEBUG) {
+            isMinifyEnabled = Build.Debug.isMinifyEnabled
+            enableUnitTestCoverage = Build.Debug.enableUnitTestCoverage
+            isDebuggable = Build.Debug.isDebuggable
+            versionNameSuffix = Build.Debug.versionNameSuffix
+            applicationIdSuffix = Build.Debug.applicationIdSuffix
+            isShrinkResources = Build.Debug.isShrinkResources
+        }
+
+        create(BuildTypes.RELEASE_EXTERNAL_QA) {
+            isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
+            enableUnitTestCoverage = Build.ReleaseExternalQA.enableUnitTestCoverage
+            isDebuggable = Build.ReleaseExternalQA.isDebuggable
+            versionNameSuffix = Build.ReleaseExternalQA.versionNameSuffix
+            applicationIdSuffix = Build.ReleaseExternalQA.applicationIdSuffix
+            isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
+            isShrinkResources = Build.ReleaseExternalQA.isShrinkResources
         }
     }
     compileOptions {
