@@ -1,3 +1,4 @@
+/** Test-only dependency coordinates; Compose test artifacts use the Compose BOM. */
 object TestDependencies {
     const val JUNIT = "junit:junit:${DependenciesVersion.JUNIT}"
     const val ANDROIDX_COMPOSE_BOM = "androidx.compose:compose-bom:${DependenciesVersion.COMPOSE_BOM}"

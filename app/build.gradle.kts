@@ -1,4 +1,5 @@
 plugins {
+    // Plugin IDs are shared from buildSrc and their implementations are on its classpath.
     id(BuildPlugins.KOTLIN_COMPOSE)
     id(BuildPlugins.ANDROID_APPLICATION)
 }
@@ -6,6 +7,7 @@ plugins {
 android {
     namespace = BuildConfig.APP_ID
     compileSdk {
+        // Compose dependencies require Android API 37.1.
         version = release(BuildConfig.COMPILE_SDK_VERSION) {
             minorApiLevel = BuildConfig.COMPILE_SDK_MINOR_VERSION
         }
@@ -22,6 +24,7 @@ android {
     }
 
     buildTypes {
+        // Build profile values are centralized in buildSrc/Build.kt.
         getByName(BuildTypes.RELEASE) {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -54,6 +57,23 @@ android {
             isShrinkResources = Build.ReleaseExternalQA.isShrinkResources
         }
     }
+    // Flavor dimensions determine which product flavor combinations Gradle creates.
+    flavorDimensions.add(BuildDimensions.APP)
+    flavorDimensions.add(BuildDimensions.STORE)
+
+    productFlavors {
+        BuildFlavor.Google.create(this)
+    }
+    productFlavors {
+        BuildFlavor.Huawei.create(this)
+    }
+    productFlavors {
+        BuildFlavor.Driver.create(this)
+    }
+    productFlavors {
+        BuildFlavor.Client.create(this)
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -64,6 +84,7 @@ android {
 }
 
 dependencies {
+    // The Compose BOM keeps Compose library versions aligned.
     implementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
     implementation(Dependencies.ANDROIDX_ACTIVITY_COMPOSE)
     implementation(Dependencies.ANDROIDX_COMPOSE_MATERIAL3)
@@ -73,6 +94,7 @@ dependencies {
     implementation(Dependencies.ANDROIDX_CORE_KTX)
     implementation(Dependencies.ANDROIDX_LIFECYCLE_RUNTIME_KTX)
     testImplementation(TestDependencies.JUNIT)
+    // Android tests need their own BOM constraint because configurations are isolated.
     androidTestImplementation(platform(TestDependencies.ANDROIDX_COMPOSE_BOM))
     androidTestImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_JUNIT4)
     androidTestImplementation(TestDependencies.ANDROIDX_ESPRESSO_CORE)

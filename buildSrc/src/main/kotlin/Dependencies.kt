@@ -1,3 +1,4 @@
+/** Production dependency coordinates; Compose versions come from its BOM. */
 object Dependencies {
     const val ANDROIDX_CORE_KTX = "androidx.core:core-ktx:${DependenciesVersion.CORE_KTX}"
     const val ANDROIDX_LIFECYCLE_RUNTIME_KTX =
