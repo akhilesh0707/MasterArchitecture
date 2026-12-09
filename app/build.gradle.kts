@@ -31,37 +31,19 @@ android {
 
     buildTypes {
         // Build profile values are centralized in buildSrc/Build.kt.
-        getByName(BuildTypes.RELEASE) {
+        BuildCreator.Release(project).create(this).apply {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            isMinifyEnabled = Build.Release.isMinifyEnabled
-            enableUnitTestCoverage = Build.Release.enableUnitTestCoverage
-            isShrinkResources = Build.Release.isShrinkResources
-            isDebuggable = Build.Release.isDebuggable
-            optimization {
-                enable = Build.Release.isOptimizationEnabled
-            }
             signingConfig = signingConfigs.getByName(SigningTypes.RELEASE)
         }
-        getByName(BuildTypes.DEBUG) {
-            isMinifyEnabled = Build.Debug.isMinifyEnabled
-            enableUnitTestCoverage = Build.Debug.enableUnitTestCoverage
-            isDebuggable = Build.Debug.isDebuggable
-            versionNameSuffix = Build.Debug.versionNameSuffix
-            applicationIdSuffix = Build.Debug.applicationIdSuffix
-            isShrinkResources = Build.Debug.isShrinkResources
+
+        BuildCreator.Debug(project).create(this).apply {
+            signingConfig = signingConfigs.getByName(SigningTypes.DEBUG)
         }
 
-        create(BuildTypes.RELEASE_EXTERNAL_QA) {
-            isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
-            enableUnitTestCoverage = Build.ReleaseExternalQA.enableUnitTestCoverage
-            isDebuggable = Build.ReleaseExternalQA.isDebuggable
-            versionNameSuffix = Build.ReleaseExternalQA.versionNameSuffix
-            applicationIdSuffix = Build.ReleaseExternalQA.applicationIdSuffix
-            isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
-            isShrinkResources = Build.ReleaseExternalQA.isShrinkResources
+        BuildCreator.ReleaseExternalQa(project).create(this).apply {
             signingConfig = signingConfigs.getByName(SigningTypes.RELEASE_EXTERNAL_QA)
         }
     }
@@ -84,6 +66,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig=true
     }
 }
 
