@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -32,10 +33,13 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+
+    Column(modifier) {
+        Text(text = "BaseURL: ${BuildConfig.BASE_URL}")
+        Text(text = "Database Version: ${BuildConfig.DB_VERSION}")
+        Text(text = "MAP Key: ${BuildConfig.MAP_KEY}")
+        Text(text = "Clear Cache: ${BuildConfig.CLEAR_CACHE}")
+    }
 }
 
 @Preview(showBackground = true)
