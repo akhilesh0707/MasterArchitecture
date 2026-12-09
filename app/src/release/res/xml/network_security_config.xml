@@ -6,10 +6,10 @@
         </trust-anchors>
     </base-config>
     <!--for release builds-->
-    <domain-config cleartextTrafficPermitted="false">
+    <!--<domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">prod.myapp.com</domain>
         <pin-set>
             <pin digest="SHA-256">46YGkdskagfgsafgsfdagsfaggasOspdspskkdsgRgRelease=</pin>
         </pin-set>
-    </domain-config>
+    </domain-config>-->
 </network-security-config>

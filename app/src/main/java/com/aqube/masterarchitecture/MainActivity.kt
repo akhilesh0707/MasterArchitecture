@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -12,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.aqube.masterarchitecture.ui.theme.MasterArchitectureTheme
-import com.aqube.provider.DataProvider
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,10 +33,13 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello ${DataProvider.userName}!",
-        modifier = modifier
-    )
+
+    Column(modifier) {
+        Text(text = "BaseURL: ${BuildConfig.BASE_URL}")
+        Text(text = "Database Version: ${BuildConfig.DB_VERSION}")
+        Text(text = "MAP Key: ${BuildConfig.MAP_KEY}")
+        Text(text = "Clear Cache: ${BuildConfig.CLEAR_CACHE}")
+    }
 }
 
 @Preview(showBackground = true)
