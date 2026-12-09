@@ -22,6 +22,13 @@ android {
         testInstrumentationRunner = TestBuildConfig.TEST_INSTRUMENTATION_RUNNER
     }
 
+    // Create signing configs before build types reference them.
+    signingConfigs {
+        BuildSigning.Release(project).create(this)
+        BuildSigning.ReleaseExternalQA(project).create(this)
+        BuildSigning.Debug(project).create(this)
+    }
+
     buildTypes {
         // Build profile values are centralized in buildSrc/Build.kt.
         getByName(BuildTypes.RELEASE) {
@@ -36,6 +43,7 @@ android {
             optimization {
                 enable = Build.Release.isOptimizationEnabled
             }
+            signingConfig = signingConfigs.getByName(SigningTypes.RELEASE)
         }
         getByName(BuildTypes.DEBUG) {
             isMinifyEnabled = Build.Debug.isMinifyEnabled
@@ -54,8 +62,10 @@ android {
             applicationIdSuffix = Build.ReleaseExternalQA.applicationIdSuffix
             isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
             isShrinkResources = Build.ReleaseExternalQA.isShrinkResources
+            signingConfig = signingConfigs.getByName(SigningTypes.RELEASE_EXTERNAL_QA)
         }
     }
+
     // Flavor dimensions determine which product flavor combinations Gradle creates.
     flavorDimensions.add(BuildDimensions.APP)
     flavorDimensions.add(BuildDimensions.STORE)
@@ -66,13 +76,6 @@ android {
         BuildFlavor.Huawei.create(this)
         BuildFlavor.Driver.create(this)
         BuildFlavor.Client.create(this)
-    }
-
-    // Sign in config
-    signingConfigs{
-      BuildSigning.Release.create(this)
-      BuildSigning.ReleaseExternalQA.create(this)
-      BuildSigning.Debug.create(this)
     }
 
     compileOptions {
