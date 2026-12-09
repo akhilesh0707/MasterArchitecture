@@ -60,17 +60,19 @@ android {
     flavorDimensions.add(BuildDimensions.APP)
     flavorDimensions.add(BuildDimensions.STORE)
 
+    // Flavor config
     productFlavors {
         BuildFlavor.Google.create(this)
-    }
-    productFlavors {
         BuildFlavor.Huawei.create(this)
-    }
-    productFlavors {
         BuildFlavor.Driver.create(this)
-    }
-    productFlavors {
         BuildFlavor.Client.create(this)
+    }
+
+    // Sign in config
+    signingConfigs{
+      BuildSigning.Release.create(this)
+      BuildSigning.ReleaseExternalQA.create(this)
+      BuildSigning.Debug.create(this)
     }
 
     compileOptions {
