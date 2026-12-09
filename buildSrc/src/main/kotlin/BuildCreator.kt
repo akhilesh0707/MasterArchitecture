@@ -14,6 +14,23 @@ sealed class BuildCreator(val name: String) {
                 versionNameSuffix = Build.Debug.versionNameSuffix
                 applicationIdSuffix = Build.Debug.applicationIdSuffix
                 isShrinkResources = Build.Debug.isShrinkResources
+
+                buildConfigStringField(
+                    BuildVariables.BASE_URL,
+                    project.getLocalProperty("dev.debug_endpoint")
+                )
+                buildConfigIntField(
+                    BuildVariables.DB_VERSION,
+                    project.getLocalProperty("dev.db_version")
+                )
+                buildConfigBooleanField(
+                    BuildVariables.CAN_CLEAR_CACHE,
+                    project.getLocalProperty("dev.clear_cache")
+                )
+                buildConfigStringField(
+                    BuildVariables.MAP_KEY,
+                    project.getLocalProperty("dev.map_key")
+                )
             }
         }
     }
@@ -28,11 +45,29 @@ sealed class BuildCreator(val name: String) {
                 optimization {
                     enable = Build.Release.isOptimizationEnabled
                 }
+
+                buildConfigStringField(
+                    BuildVariables.BASE_URL,
+                    project.getLocalProperty("dev.prod_endpoint")
+                )
+                buildConfigIntField(
+                    BuildVariables.DB_VERSION,
+                    project.getLocalProperty("dev.db_version")
+                )
+                buildConfigBooleanField(
+                    BuildVariables.CAN_CLEAR_CACHE,
+                    project.getLocalProperty("dev.clear_cache")
+                )
+                buildConfigStringField(
+                    BuildVariables.MAP_KEY,
+                    project.getLocalProperty("release.map_key")
+                )
             }
         }
     }
 
-    class ReleaseExternalQa(private val project: Project) : BuildCreator(BuildTypes.RELEASE_EXTERNAL_QA) {
+    class ReleaseExternalQa(private val project: Project) :
+        BuildCreator(BuildTypes.RELEASE_EXTERNAL_QA) {
         override fun create(nameContainer: NamedDomainObjectContainer<ApplicationBuildType>): ApplicationBuildType {
             return nameContainer.create(name) {
                 isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
@@ -42,6 +77,23 @@ sealed class BuildCreator(val name: String) {
                 applicationIdSuffix = Build.ReleaseExternalQA.applicationIdSuffix
                 isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
                 isShrinkResources = Build.ReleaseExternalQA.isShrinkResources
+
+                buildConfigStringField(
+                    BuildVariables.BASE_URL,
+                    project.getLocalProperty("dev.qa_endpoint")
+                )
+                buildConfigIntField(
+                    BuildVariables.DB_VERSION,
+                    project.getLocalProperty("dev.db_version")
+                )
+                buildConfigBooleanField(
+                    BuildVariables.CAN_CLEAR_CACHE,
+                    project.getLocalProperty("dev.clear_cache")
+                )
+                buildConfigStringField(
+                    BuildVariables.MAP_KEY,
+                    project.getLocalProperty("dev.map_key")
+                )
             }
         }
     }

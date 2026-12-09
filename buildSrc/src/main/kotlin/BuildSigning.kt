@@ -22,10 +22,10 @@ sealed class BuildSigning(val name: String) {
     class Release(private val project: Project) : BuildSigning(SigningTypes.RELEASE) {
         override fun create(nameContainer: NamedDomainObjectContainer<out ApkSigningConfig>) {
             nameContainer.create(name) {
-                storeFile = File(project.getLocalProperties("release_key.store"))
-                storePassword = project.getLocalProperties("release_store.password")
-                keyAlias = project.getLocalProperties("release_key.alias")
-                keyPassword = project.getLocalProperties("release_key.password")
+                storeFile = File(project.getLocalProperty("release_key.store"))
+                storePassword = project.getLocalProperty("release_store.password")
+                keyAlias = project.getLocalProperty("release_key.alias")
+                keyPassword = project.getLocalProperty("release_key.password")
                 enableV1Signing = true
                 enableV2Signing = true
             }
@@ -36,10 +36,10 @@ sealed class BuildSigning(val name: String) {
         BuildSigning(SigningTypes.RELEASE_EXTERNAL_QA) {
         override fun create(nameContainer: NamedDomainObjectContainer<out ApkSigningConfig>) {
             nameContainer.create(name) {
-                storeFile = File(project.getLocalProperties("dev_key.store"))
-                storePassword = project.getLocalProperties("dev_store.password")
-                keyAlias = project.getLocalProperties("dev_key.alias")
-                keyPassword = project.getLocalProperties("dev_key.password")
+                storeFile = File(project.getLocalProperty("dev_key.store"))
+                storePassword = project.getLocalProperty("dev_store.password")
+                keyAlias = project.getLocalProperty("dev_key.alias")
+                keyPassword = project.getLocalProperty("dev_key.password")
                 enableV1Signing = true
                 enableV2Signing = true
             }
