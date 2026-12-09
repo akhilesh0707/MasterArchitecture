@@ -1,3 +1,7 @@
+package test
+
+import dependencies.DependenciesVersion
+
 /** Test-only dependency coordinates; Compose test artifacts use the Compose BOM. */
 object TestDependencies {
     const val JUNIT = "junit:junit:${DependenciesVersion.JUNIT}"

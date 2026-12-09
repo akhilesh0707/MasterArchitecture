@@ -1,3 +1,5 @@
+package dependencies
+
 /** Central versions used when building dependency coordinates. */
 object DependenciesVersion {
     const val AGP = "9.3.3"

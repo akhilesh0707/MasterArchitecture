@@ -1,3 +1,5 @@
+package flavors
+
 /** Product-flavor names shared by flavor declarations. */
 object FlavorTypes {
     const val GOOGLE = "google"
