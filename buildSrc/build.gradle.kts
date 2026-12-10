@@ -5,6 +5,15 @@ plugins {
     `kotlin-dsl`
 }
 
+gradlePlugin {
+    plugins {
+        register("sharedLibrary") {
+            id = "masterarchitecture.shared-library"
+            implementationClass = "plugs.SharedLibraryGradlePlugin"
+        }
+    }
+}
+
 repositories {
     google()
     mavenCentral()
