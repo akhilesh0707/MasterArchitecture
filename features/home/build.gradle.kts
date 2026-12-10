@@ -1,5 +1,14 @@
+import dependencies.androidX
+import dependencies.coroutine
+import dependencies.debugDependencies
+import dependencies.hilt
+import dependencies.room
+import dependencies.testDependencies
+import dependencies.testImpDependencies
+
 plugins {
     id(plugs.BuildPlugins.ANDROID_LIBRARY)
+    id(plugs.BuildPlugins.KSP)
 }
 
 android {
@@ -23,10 +32,11 @@ android {
 }
 
 dependencies {
-    implementation("androidx.appcompat:appcompat:1.6.1")
-    implementation("androidx.core:core-ktx:1.10.1")
-    implementation("com.google.android.material:material:1.10.0")
-    testImplementation("junit:junit:4.13.2")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidX()
+    hilt()
+    room()
+    coroutine()
+    testDependencies()
+    testImpDependencies()
+    debugDependencies()
 }
