@@ -1,5 +1,5 @@
 package com.aqube.provider
 
 object DataProvider {
-    const val userName: String = "Google"
+    const val USER_NAME: String = "Google"
 }

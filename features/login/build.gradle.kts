@@ -7,8 +7,8 @@ import dependencies.testDependencies
 import dependencies.testImpDependencies
 
 plugins {
-    id(plugs.BuildPlugins.ANDROID_LIBRARY)
-    id(plugs.BuildPlugins.SHARED_LIBRARY)
+    id(BuildPlugins.ANDROID_LIBRARY)
+    id(BuildPlugins.SHARED_LIBRARY)
 }
 
 android {

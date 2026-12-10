@@ -5,6 +5,7 @@ import dependencies.androidX
 import dependencies.coroutine
 import dependencies.debugDependencies
 import dependencies.hilt
+import dependencies.loginModule
 import dependencies.okhttp
 import dependencies.retrofit
 import dependencies.room
@@ -18,9 +19,10 @@ import signing.SigningTypes
 import test.TestBuildConfig
 
 plugins {
-    id(plugs.BuildPlugins.KOTLIN_COMPOSE)
-    id(plugs.BuildPlugins.ANDROID_APPLICATION)
-    id(plugs.BuildPlugins.KSP)
+    id(BuildPlugins.KOTLIN_COMPOSE)
+    id(BuildPlugins.ANDROID_APPLICATION)
+    id(BuildPlugins.KSP)
+    id(BuildPlugins.KTLINT)
 }
 
 kotlin {
@@ -33,9 +35,10 @@ android {
     namespace = BuildConfig.APP_ID
     compileSdk {
         // Compose dependencies require Android API 37.1.
-        version = release(BuildConfig.COMPILE_SDK_VERSION) {
-            minorApiLevel = BuildConfig.COMPILE_SDK_MINOR_VERSION
-        }
+        version =
+            release(BuildConfig.COMPILE_SDK_VERSION) {
+                minorApiLevel = BuildConfig.COMPILE_SDK_MINOR_VERSION
+            }
     }
 
     defaultConfig {
@@ -59,7 +62,7 @@ android {
         BuildCreator.Release(project).create(this).apply {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
             signingConfig = signingConfigs.getByName(SigningTypes.RELEASE)
         }
@@ -96,6 +99,7 @@ android {
 }
 
 dependencies {
+    loginModule()
     androidX()
     hilt()
     room()
