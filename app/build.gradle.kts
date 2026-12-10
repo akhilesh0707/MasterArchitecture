@@ -1,7 +1,9 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import build.BuildConfig
 import build.BuildCreator
 import build.BuildDimensions
 import dependencies.Dependencies
+import dependencies.androidX
 import flavors.BuildFlavor
 import release.ReleaseConfig
 import signing.BuildSigning
@@ -11,8 +13,16 @@ import test.TestDependencies
 
 plugins {
     // Plugin IDs are shared from buildSrc and their implementations are on its classpath.
+    id(plugs.BuildPlugins.KOTLIN_ANDROID)
     id(plugs.BuildPlugins.KOTLIN_COMPOSE)
     id(plugs.BuildPlugins.ANDROID_APPLICATION)
+    kotlin(plugs.BuildPlugins.KAPT)
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
 }
 
 android {
@@ -82,15 +92,8 @@ android {
 }
 
 dependencies {
-    // The Compose BOM keeps Compose library versions aligned.
-    implementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
-    implementation(Dependencies.ANDROIDX_ACTIVITY_COMPOSE)
-    implementation(Dependencies.ANDROIDX_COMPOSE_MATERIAL3)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI_GRAPHICS)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING_PREVIEW)
-    implementation(Dependencies.ANDROIDX_CORE_KTX)
-    implementation(Dependencies.ANDROIDX_LIFECYCLE_RUNTIME_KTX)
+    androidX()
+
     testImplementation(TestDependencies.JUNIT)
     // Android tests need their own BOM constraint because configurations are isolated.
     androidTestImplementation(platform(TestDependencies.ANDROIDX_COMPOSE_BOM))

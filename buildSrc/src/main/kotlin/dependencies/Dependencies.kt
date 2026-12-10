@@ -7,10 +7,41 @@ object Dependencies {
         "androidx.lifecycle:lifecycle-runtime-ktx:${DependenciesVersion.LIFECYCLE_RUNTIME_KTX}"
     const val ANDROIDX_ACTIVITY_COMPOSE =
         "androidx.activity:activity-compose:${DependenciesVersion.ACTIVITY_COMPOSE}"
-    const val ANDROIDX_COMPOSE_BOM = "androidx.compose:compose-bom:${DependenciesVersion.COMPOSE_BOM}"
+    const val ANDROIDX_COMPOSE_BOM =
+        "androidx.compose:compose-bom:${DependenciesVersion.COMPOSE_BOM}"
     const val ANDROIDX_COMPOSE_UI = "androidx.compose.ui:ui"
     const val ANDROIDX_COMPOSE_UI_GRAPHICS = "androidx.compose.ui:ui-graphics"
     const val ANDROIDX_COMPOSE_UI_TOOLING = "androidx.compose.ui:ui-tooling"
     const val ANDROIDX_COMPOSE_UI_TOOLING_PREVIEW = "androidx.compose.ui:ui-tooling-preview"
     const val ANDROIDX_COMPOSE_MATERIAL3 = "androidx.compose.material3:material3"
+
+    // Hilt
+    val HILT_ANDROID = "com.google.dagger:hilt-android:${DependenciesVersion.HILT}"
+    val HILT_COMPILER = "com.google.dagger:hilt-compiler:${DependenciesVersion.HILT}"
+    val HILT_ANDROID_AGP =
+        "com.google.dagger:hilt-android-gradle-plugin:${DependenciesVersion.HILT}"
+
+    // Retrofit and OKHttps
+    const val RETROFIT = "com.squareup.retrofit2:retrofit:${DependenciesVersion.RETROFIT}"
+    const val RETROFIT_GSON_CONVERTOR =
+        "com.squareup.retrofit2:converter-gson:${DependenciesVersion.RETROFIT}"
+    const val OKHTTTP = "com.squareup.okhttp3:okhttp:${DependenciesVersion.OKHTTP}"
+    const val OKHTTTP_LOGGING_INTERCEPTOR =
+        "com.squareup.okhttp3:logging-interceptor:${DependenciesVersion.OKHTTP}"
+
+    // Room
+    const val ROOM_RUNTIME = "androidx.room:room-runtime:${DependenciesVersion.ROOM}"
+    const val ROOM_COMPILER = "androidx.room:room-compiler:${DependenciesVersion.ROOM}"
+    const val ROOM_KTX = "androidx.room:room-ktx:${DependenciesVersion.ROOM}"
+
+    // Coroutines
+    const val COROUTINES_ANDROID =
+        "org.jetbrains.kotlinx:kotlinx-coroutines-android:${DependenciesVersion.COROUTINES}"
+    const val COROUTINES_CORE =
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:${DependenciesVersion.COROUTINES}"
+    const val COROUTINES_PLAY_SERVICES =
+        "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:${DependenciesVersion.COROUTINES}"
+    const val COROUTINE_LIFECYCLE_VIEWMODEL =
+        "androidx.lifecycle:lifecycle-viewmodel-ktx:${DependenciesVersion.LIFECYCLE_VIEWMODEL_KTX}"
+
 }
