@@ -24,6 +24,7 @@ class SharedLibraryGradlePlugin : Plugin<Project> {
     private fun Project.addPluginConfiguration() {
         pluginManager.apply(BuildPlugins.KOTLIN_COMPOSE)
         pluginManager.apply(BuildPlugins.KSP)
+        pluginManager.apply(BuildPlugins.KTLINT)
     }
 
     private fun Project.addAndroidConfiguration() {
@@ -91,7 +92,7 @@ class SharedLibraryGradlePlugin : Plugin<Project> {
     private fun Project.applyKotlinOptions() {
         tasks.withType<KotlinCompile>().configureEach {
             compilerOptions {
-                jvmTarget.set(JvmTarget.JVM_1_8)
+                jvmTarget.set(JvmTarget.JVM_11)
             }
         }
     }
