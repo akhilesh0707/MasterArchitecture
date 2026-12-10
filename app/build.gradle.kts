@@ -1,22 +1,26 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import build.BuildConfig
 import build.BuildCreator
 import build.BuildDimensions
-import dependencies.Dependencies
 import dependencies.androidX
+import dependencies.coroutine
+import dependencies.debugDependencies
+import dependencies.hilt
+import dependencies.okhttp
+import dependencies.retrofit
+import dependencies.room
+import dependencies.testDependencies
+import dependencies.testImpDependencies
 import flavors.BuildFlavor
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import release.ReleaseConfig
 import signing.BuildSigning
 import signing.SigningTypes
 import test.TestBuildConfig
-import test.TestDependencies
 
 plugins {
-    // Plugin IDs are shared from buildSrc and their implementations are on its classpath.
-    id(plugs.BuildPlugins.KOTLIN_ANDROID)
     id(plugs.BuildPlugins.KOTLIN_COMPOSE)
     id(plugs.BuildPlugins.ANDROID_APPLICATION)
-    kotlin(plugs.BuildPlugins.KAPT)
+    id(plugs.BuildPlugins.KSP)
 }
 
 kotlin {
@@ -87,19 +91,18 @@ android {
     }
     buildFeatures {
         compose = true
-        buildConfig=true
+        buildConfig = true
     }
 }
 
 dependencies {
     androidX()
-
-    testImplementation(TestDependencies.JUNIT)
-    // Android tests need their own BOM constraint because configurations are isolated.
-    androidTestImplementation(platform(TestDependencies.ANDROIDX_COMPOSE_BOM))
-    androidTestImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_JUNIT4)
-    androidTestImplementation(TestDependencies.ANDROIDX_ESPRESSO_CORE)
-    androidTestImplementation(TestDependencies.ANDROIDX_JUNIT)
-    debugImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_MANIFEST)
-    debugImplementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
+    hilt()
+    room()
+    coroutine()
+    retrofit()
+    okhttp()
+    testDependencies()
+    testImpDependencies()
+    debugDependencies()
 }

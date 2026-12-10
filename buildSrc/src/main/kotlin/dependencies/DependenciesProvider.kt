@@ -1,6 +1,7 @@
 package dependencies
 
 import org.gradle.api.artifacts.dsl.DependencyHandler
+import test.TestDependencies
 
 fun DependencyHandler.androidX() {
     platformImplementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
@@ -12,6 +13,24 @@ fun DependencyHandler.androidX() {
     implementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
     implementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING_PREVIEW)
     implementation(Dependencies.ANDROIDX_COMPOSE_MATERIAL3)
+}
+
+
+fun DependencyHandler.testDependencies() {
+    testImplementation(TestDependencies.JUNIT)
+}
+
+fun DependencyHandler.testImpDependencies() {
+    androidTestPlatformImplementation(platform(TestDependencies.ANDROIDX_COMPOSE_BOM))
+    androidTestImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_JUNIT4)
+    androidTestImplementation(TestDependencies.ANDROIDX_ESPRESSO_CORE)
+    androidTestImplementation(TestDependencies.ANDROIDX_JUNIT)
+    androidTestImplementation(TestDependencies.COROUTINES_TEST)
+}
+
+fun DependencyHandler.debugDependencies() {
+    debugImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_MANIFEST)
+    debugImplementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
 }
 
 fun DependencyHandler.coroutine() {
@@ -33,13 +52,13 @@ fun DependencyHandler.okhttp() {
 
 fun DependencyHandler.hilt() {
     implementation(Dependencies.HILT_ANDROID)
-    kapt(Dependencies.HILT_COMPILER)
+    ksp(Dependencies.HILT_COMPILER)
 }
 
 fun DependencyHandler.room() {
     implementation(Dependencies.ROOM_KTX)
     implementation(Dependencies.ROOM_RUNTIME)
-    kapt(Dependencies.ROOM_COMPILER)
+    ksp(Dependencies.ROOM_COMPILER)
 }
 
 fun DependencyHandler.loginModule() {

@@ -15,17 +15,22 @@ fun DependencyHandler.androidTestImplementation(dependency: String) {
     add("androidTestImplementation", dependency)
 }
 
-fun DependencyHandler.debugImplementation(dependency: String) {
-    add("debugImplementation", dependency)
+fun DependencyHandler.androidTestPlatformImplementation(dependency: Dependency) {
+    add("androidTestImplementation", dependency)
 }
 
-fun DependencyHandler.kapt(dependency: String) {
-    add("kapt", dependency)
+fun DependencyHandler.debugImplementation(dependency: String) {
+    add("debugImplementation", dependency)
 }
 
 fun DependencyHandler.platformImplementation(dependency: Dependency) {
     add("implementation", dependency)
 }
+
+fun DependencyHandler.ksp(dependency: String) {
+    add("ksp", dependency)
+}
+
 fun DependencyHandler.moduleImplementation(dependency: Dependency) {
     add("implementation", dependency)
 }
