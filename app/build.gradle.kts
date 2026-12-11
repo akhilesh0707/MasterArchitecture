@@ -19,10 +19,11 @@ import signing.SigningTypes
 import test.TestBuildConfig
 
 plugins {
-    id(BuildPlugins.KOTLIN_COMPOSE)
-    id(BuildPlugins.ANDROID_APPLICATION)
-    id(BuildPlugins.KSP)
-    id(BuildPlugins.KTLINT)
+    id(plugs.BuildPlugins.KOTLIN_COMPOSE)
+    id(plugs.BuildPlugins.ANDROID_APPLICATION)
+    id(plugs.BuildPlugins.KSP)
+    id(plugs.BuildPlugins.KTLINT)
+    id(plugs.BuildPlugins.SPOTLESS)
 }
 
 kotlin {
