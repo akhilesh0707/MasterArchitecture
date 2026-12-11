@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+    <head>
+    <title>Project Dependency Updates Report</title>
+    <style>
+       .body {
+           font:100% verdana, arial, sans-serif;
+           background-color:#fff
+       }
+       .currentInfo {
+           border-collapse: collapse;
+       }
+       .currentInfo header {
+           cursor:pointer;
+           padding: 12px 15px;
+       }
+       .currentInfo td {
+           border: 1px solid black;
+           padding: 12px 15px;
+           border-collapse: collapse;
+       }
+       .currentInfo tr:nth-child(even) {
+           background-color: #E4FFB7;
+           padding: 12px 15px;
+           border-collapse: collapse;
+       }
+       .currentInfo tr:nth-child(odd) {
+           background-color: #EFFFD2;
+           padding: 12px 15px;
+           border-collapse: collapse;
+       }
+       .warningInfo {
+           border-collapse: collapse;
+       }
+       .warningInfo header {
+           cursor:pointer;
+           padding: 12px 15px;
+       }
+       .warningInfo td {
+           border: 1px solid black;
+           padding: 12px 15px;
+           border-collapse: collapse;
+       }
+       .warningInfo tr:nth-child(even) {
+           background-color: #FFFF66;
+           padding: 12px 15px;
+           border-collapse: collapse;
+       }
+       .warningInfo tr:nth-child(odd) {
+           background-color: #FFFFCC;
+           padding: 12px 15px;
+           border-collapse: collapse;
+       }
+   </style>
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+   <script>
+   $(document).ready(function(){
+    /* set current to collapsed initially */
+    $('#currentId').nextUntil('tr.header').slideToggle(100, function(){});
+    /* click callback to toggle tables */
+    $('tr.header').click(function(){
+        $(this).find('span').text(function(_, value){return value=='(Click to collapse)'?'(Click to expand)':'(Click to collapse)'});
+        $(this).nextUntil('tr.header').slideToggle(100, function(){
+        });
+    });
+   });
+   </script>
+   </head>
+<body>
+<h2>Current dependencies</h2>
+<p>The following dependencies are using the latest milestone version:<p>
+<table class="currentInfo">
+<tr class="header" id="currentId"><th colspan="5">
+        <b>Current dependencies<span>(Click to expand)</span></b></th></tr>
+<tr><td><b>Name</b></td><td><b>Group</b></td><td><b>URL</b></td><td><b>Current Version</b></td><td><b>Reason</b></td></tr>
+<tr><td>activity-compose</td><td>androidx.activity</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/activity#1.13.0">https://developer.android.com/jetpack/androidx/releases/activity#1.13.0</a></td><td>1.13.0 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.activity/activity-compose/1.13.0/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>compose-bom</td><td>androidx.compose</td><td><a target="_blank" href="https://developer.android.com/jetpack">https://developer.android.com/jetpack</a></td><td>2026.12.00 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.compose/compose-bom/2026.12.00/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>material3</td><td>androidx.compose.material3</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0">https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0</a></td><td>1.5.0 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.compose.material3/material3/1.5.0/bundle">Sonatype</a><br>constrained by the platform androidx.compose:compose-bom</td><td></td></tr>
+<tr><td>ui</td><td>androidx.compose.ui</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1">https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1</a></td><td>1.13.1 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.compose.ui/ui/1.13.1/bundle">Sonatype</a><br>constrained by the platform androidx.compose:compose-bom</td><td></td></tr>
+<tr><td>ui-graphics</td><td>androidx.compose.ui</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1">https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1</a></td><td>1.13.1 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.compose.ui/ui-graphics/1.13.1/bundle">Sonatype</a><br>constrained by the platform androidx.compose:compose-bom</td><td></td></tr>
+<tr><td>ui-test-junit4</td><td>androidx.compose.ui</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1">https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1</a></td><td>1.13.1 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.compose.ui/ui-test-junit4/1.13.1/bundle">Sonatype</a><br>constrained by the platform androidx.compose:compose-bom</td><td></td></tr>
+<tr><td>ui-test-manifest</td><td>androidx.compose.ui</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1">https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1</a></td><td>1.13.1 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.compose.ui/ui-test-manifest/1.13.1/bundle">Sonatype</a><br>constrained by the platform androidx.compose:compose-bom</td><td></td></tr>
+<tr><td>ui-tooling</td><td>androidx.compose.ui</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1">https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1</a></td><td>1.13.1 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.compose.ui/ui-tooling/1.13.1/bundle">Sonatype</a><br>constrained by the platform androidx.compose:compose-bom</td><td></td></tr>
+<tr><td>ui-tooling-preview</td><td>androidx.compose.ui</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1">https://developer.android.com/jetpack/androidx/releases/compose-ui#1.13.1</a></td><td>1.13.1 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.compose.ui/ui-tooling-preview/1.13.1/bundle">Sonatype</a><br>constrained by the platform androidx.compose:compose-bom</td><td></td></tr>
+<tr><td>core-ktx</td><td>androidx.core</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/core#1.19.1">https://developer.android.com/jetpack/androidx/releases/core#1.19.1</a></td><td>1.19.1 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.core/core-ktx/1.19.1/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>lifecycle-runtime-ktx</td><td>androidx.lifecycle</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1">https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></td><td>2.11.1 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.lifecycle/lifecycle-runtime-ktx/2.11.1/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>lifecycle-viewmodel-ktx</td><td>androidx.lifecycle</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1">https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></td><td>2.11.1 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.lifecycle/lifecycle-viewmodel-ktx/2.11.1/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>room-compiler</td><td>androidx.room</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/room#2.8.5">https://developer.android.com/jetpack/androidx/releases/room#2.8.5</a></td><td>2.8.5 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.room/room-compiler/2.8.5/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>room-ktx</td><td>androidx.room</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/room#2.8.5">https://developer.android.com/jetpack/androidx/releases/room#2.8.5</a></td><td>2.8.5 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.room/room-ktx/2.8.5/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>room-runtime</td><td>androidx.room</td><td><a target="_blank" href="https://developer.android.com/jetpack/androidx/releases/room#2.8.5">https://developer.android.com/jetpack/androidx/releases/room#2.8.5</a></td><td>2.8.5 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.room/room-runtime/2.8.5/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>espresso-core</td><td>androidx.test.espresso</td><td><a target="_blank" href="https://developer.android.com/testing">https://developer.android.com/testing</a></td><td>3.7.0 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.test.espresso/espresso-core/3.7.0/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>junit</td><td>androidx.test.ext</td><td><a target="_blank" href="https://developer.android.com/testing">https://developer.android.com/testing</a></td><td>1.3.0 <a target="_blank" href="https://central.sonatype.com/artifact/androidx.test.ext/junit/1.3.0/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>lint-gradle</td><td>com.android.tools.lint</td><td><a target="_blank" href="http://tools.android.com/">http://tools.android.com/</a></td><td>32.5.3 <a target="_blank" href="https://central.sonatype.com/artifact/com.android.tools.lint/lint-gradle/32.5.3/bundle">Sonatype</a><br>declared in the 'androidLintTool' configuration</td><td></td></tr>
+<tr><td>gradle-work-action</td><td>com.android.tools.utp</td><td><a target="_blank" href="http://tools.android.com/">http://tools.android.com/</a></td><td>32.5.3 <a target="_blank" href="https://central.sonatype.com/artifact/com.android.tools.utp/gradle-work-action/32.5.3/bundle">Sonatype</a><br>declared in the 'unified-test-platform-gradle-work-action' configuration</td><td></td></tr>
+<tr><td>hilt-android</td><td>com.google.dagger</td><td><a target="_blank" href="https://github.com/google/dagger">https://github.com/google/dagger</a></td><td>2.61 <a target="_blank" href="https://central.sonatype.com/artifact/com.google.dagger/hilt-android/2.61/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>hilt-compiler</td><td>com.google.dagger</td><td><a target="_blank" href="https://github.com/google/dagger">https://github.com/google/dagger</a></td><td>2.61 <a target="_blank" href="https://central.sonatype.com/artifact/com.google.dagger/hilt-compiler/2.61/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>symbol-processing-api</td><td>com.google.devtools.ksp</td><td><a target="_blank" href="https://goo.gle/ksp">https://goo.gle/ksp</a></td><td>2.3.15 <a target="_blank" href="https://central.sonatype.com/artifact/com.google.devtools.ksp/symbol-processing-api/2.3.15/bundle">Sonatype</a><br>declared in the 'kotlinCompilerPluginClasspathClientGoogleDebug', 'kotlinCompilerPluginClasspathClientGoogleDebugAndroidTest', 'kotlinCompilerPluginClasspathClientGoogleDebugUnitTest', 'kotlinCompilerPluginClasspathClientGoogleRelease', 'kotlinCompilerPluginClasspathClientGoogleReleaseExternalQA' and 17 more configurations</td><td></td></tr>
+<tr><td>ktlint-cli</td><td>com.pinterest.ktlint</td><td><a target="_blank" href="https://github.com/pinterest/ktlint">https://github.com/pinterest/ktlint</a></td><td>1.8.0 <a target="_blank" href="https://central.sonatype.com/artifact/com.pinterest.ktlint/ktlint-cli/1.8.0/bundle">Sonatype</a><br>declared in the 'ktlint' configuration</td><td></td></tr>
+<tr><td>logging-interceptor</td><td>com.squareup.okhttp3</td><td><a target="_blank" href="https://lysine.dev/okhttp/">https://lysine.dev/okhttp/</a></td><td>5.5.1 <a target="_blank" href="https://central.sonatype.com/artifact/com.squareup.okhttp3/logging-interceptor/5.5.1/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>okhttp</td><td>com.squareup.okhttp3</td><td><a target="_blank" href="https://lysine.dev/okhttp/">https://lysine.dev/okhttp/</a></td><td>5.5.1 <a target="_blank" href="https://central.sonatype.com/artifact/com.squareup.okhttp3/okhttp/5.5.1/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>converter-gson</td><td>com.squareup.retrofit2</td><td><a target="_blank" href="https://github.com/square/retrofit">https://github.com/square/retrofit</a></td><td>3.0.0 <a target="_blank" href="https://central.sonatype.com/artifact/com.squareup.retrofit2/converter-gson/3.0.0/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>retrofit</td><td>com.squareup.retrofit2</td><td><a target="_blank" href="https://github.com/square/retrofit">https://github.com/square/retrofit</a></td><td>3.0.0 <a target="_blank" href="https://central.sonatype.com/artifact/com.squareup.retrofit2/retrofit/3.0.0/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>detekt-cli</td><td>io.gitlab.arturbosch.detekt</td><td><a target="_blank" href="https://detekt.dev">https://detekt.dev</a></td><td>1.23.8 <a target="_blank" href="https://central.sonatype.com/artifact/io.gitlab.arturbosch.detekt/detekt-cli/1.23.8/bundle">Sonatype</a><br>contributed by a plugin into the 'detekt' configuration</td><td></td></tr>
+<tr><td>detekt-formatting</td><td>io.gitlab.arturbosch.detekt</td><td><a target="_blank" href="https://detekt.dev">https://detekt.dev</a></td><td>1.23.8 <a target="_blank" href="https://central.sonatype.com/artifact/io.gitlab.arturbosch.detekt/detekt-formatting/1.23.8/bundle">Sonatype</a><br>declared in the 'detektPlugins' configuration</td><td></td></tr>
+<tr><td>detekt</td><td>io.nlopez.compose.rules</td><td><a target="_blank" href="https://github.com/mrmans0n/compose-rules/">https://github.com/mrmans0n/compose-rules/</a></td><td>0.7.0 <a target="_blank" href="https://central.sonatype.com/artifact/io.nlopez.compose.rules/detekt/0.7.0/bundle">Sonatype</a><br>declared in the 'detektPlugins' configuration</td><td></td></tr>
+<tr><td>junit</td><td>junit</td><td><a target="_blank" href="http://junit.org">http://junit.org</a></td><td>4.13.2 <a target="_blank" href="https://central.sonatype.com/artifact/junit/junit/4.13.2/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>compose-group-mapping</td><td>org.jetbrains.kotlin</td><td><a target="_blank" href="https://kotlinlang.org/">https://kotlinlang.org/</a></td><td>2.5.0 <a target="_blank" href="https://central.sonatype.com/artifact/org.jetbrains.kotlin/compose-group-mapping/2.5.0/bundle">Sonatype</a><br>contributed by a plugin into the 'composeMappingProducerClasspath' configuration</td><td></td></tr>
+<tr><td>kotlin-build-tools-compat</td><td>org.jetbrains.kotlin</td><td><a target="_blank" href="https://kotlinlang.org/">https://kotlinlang.org/</a></td><td>2.5.0 <a target="_blank" href="https://central.sonatype.com/artifact/org.jetbrains.kotlin/kotlin-build-tools-compat/2.5.0/bundle">Sonatype</a><br>declared in the 'kotlinAbiValidationCompatClasspath', 'kotlinBuildToolsApiClasspath' and 'kotlinCompilerClasspath' configurations</td><td></td></tr>
+<tr><td>kotlin-build-tools-impl</td><td>org.jetbrains.kotlin</td><td><a target="_blank" href="https://kotlinlang.org/">https://kotlinlang.org/</a></td><td>2.4.0 <a target="_blank" href="https://central.sonatype.com/artifact/org.jetbrains.kotlin/kotlin-build-tools-impl/2.4.0/bundle">Sonatype</a><br>declared in the 'kotlinAbiValidationCompatClasspath' configuration</td><td></td></tr>
+<tr><td>kotlin-build-tools-impl</td><td>org.jetbrains.kotlin</td><td><a target="_blank" href="https://kotlinlang.org/">https://kotlinlang.org/</a></td><td>2.5.0 <a target="_blank" href="https://central.sonatype.com/artifact/org.jetbrains.kotlin/kotlin-build-tools-impl/2.5.0/bundle">Sonatype</a><br>declared in the 'kotlinBuildToolsApiClasspath' and 'kotlinCompilerClasspath' configurations</td><td></td></tr>
+<tr><td>kotlin-compose-compiler-plugin-embeddable</td><td>org.jetbrains.kotlin</td><td><a target="_blank" href="https://kotlinlang.org/">https://kotlinlang.org/</a></td><td>2.5.0 <a target="_blank" href="https://central.sonatype.com/artifact/org.jetbrains.kotlin/kotlin-compose-compiler-plugin-embeddable/2.5.0/bundle">Sonatype</a><br>declared in the 'kotlinCompilerPluginClasspathClientGoogleDebug', 'kotlinCompilerPluginClasspathClientGoogleDebugAndroidTest', 'kotlinCompilerPluginClasspathClientGoogleDebugUnitTest', 'kotlinCompilerPluginClasspathClientGoogleRelease', 'kotlinCompilerPluginClasspathClientGoogleReleaseExternalQA' and 15 more configurations</td><td></td></tr>
+<tr><td>kotlin-stdlib</td><td>org.jetbrains.kotlin</td><td><a target="_blank" href="https://kotlinlang.org/">https://kotlinlang.org/</a></td><td>2.5<h2>Later dependencies</h2>
+<p>The following dependencies have later milestone versions:<p>
+<table class="warningInfo">
+<tr class="header"><th colspan="6"><b>Later dependencies<span>(Click to collapse)</span></b></th></tr>
+<tr><td><b>Name</b></td><td><b>Group</b></td><td><b>URL</b></td><td>
+      <b>Current Version</b></td><td><b>Latest Version</b></td><td><b>Reason</b></td></tr>
+<tr><td>org.jacoco.agent</td><td>org.jacoco</td><td><a target="_blank" href="http://jacoco.org">http://jacoco.org</a></td><td>0.8.15 <a target="_blank" href="https://central.sonatype.com/artifact/org.jacoco/org.jacoco.agent/0.8.15/bundle">Sonatype</a><br>contributed by a plugin into the 'jacocoAgent' configuration</td><td>0.8.16 <a target="_blank" href="https://central.sonatype.com/artifact/org.jacoco/org.jacoco.agent/0.8.16/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>org.jacoco.ant</td><td>org.jacoco</td><td><a target="_blank" href="http://jacoco.org">http://jacoco.org</a></td><td>0.8.15 <a target="_blank" href="https://central.sonatype.com/artifact/org.jacoco/org.jacoco.ant/0.8.15/bundle">Sonatype</a><br>declared in the 'androidJacocoAnt' and 'jacocoAnt' configurations</td><td>0.8.16 <a target="_blank" href="https://central.sonatype.com/artifact/org.jacoco/org.jacoco.ant/0.8.16/bundle">Sonatype</a></td><td></td></tr>
+</table>
+<br>
+<h2>Gradle current updates</h2>
+Gradle current updates:
+<p>Gradle: [<a target="_blank" href="https://docs.gradle.org/9.9.3/release-notes.html">9.9.3</a> -> <a target="_blank" href="https://docs.gradle.org/9.9.4/release-notes.html">9.9.4</a>]</p>
+<p>For information about Gradle releases click <a target="_blank" href="https://gradle.org/releases/">here</a>.</p>
+</body>
+</html>
+
+<p>The following dependencies have later milestone versions:<p>
+<table class="warningInfo">
+<tr class="header"><th colspan="6"><b>Later dependencies<span>(Click to collapse)</span></b></th></tr>
+<tr><td><b>Name</b></td><td><b>Group</b></td><td><b>URL</b></td><td>
+      <b>Current Version</b></td><td><b>Latest Version</b></td><td><b>Reason</b></td></tr>
+<tr><td>org.jacoco.agent</td><td>org.jacoco</td><td><a target="_blank" href="http://jacoco.org">http://jacoco.org</a></td><td>0.8.15 <a target="_blank" href="https://central.sonatype.com/artifact/org.jacoco/org.jacoco.agent/0.8.15/bundle">Sonatype</a><br>contributed by a plugin into the 'jacocoAgent' configuration</td><td>0.8.16 <a target="_blank" href="https://central.sonatype.com/artifact/org.jacoco/org.jacoco.agent/0.8.16/bundle">Sonatype</a></td><td></td></tr>
+<tr><td>org.jacoco.ant</td><td>org.jacoco</td><td><a target="_blank" href="http://jacoco.org">http://jacoco.org</a></td><td>0.8.15 <a target="_blank" href="https://central.sonatype.com/artifact/org.jacoco/org.jacoco.ant/0.8.15/bundle">Sonatype</a><br>declared in the 'androidJacocoAnt' and 'jacocoAnt' configurations</td><td>0.8.16 <a target="_blank" href="https://central.sonatype.com/artifact/org.jacoco/org.jacoco.ant/0.8.16/bundle">Sonatype</a></td><td></td></tr>
+</table>
+<br>
+<h2>Gradle current updates</h2>
+Gradle current updates:
+<p>Gradle: [<a target="_blank" href="https://docs.gradle.org/9.9.3/release-notes.html">9.9.3</a> -> <a target="_blank" href="https://docs.gradle.org/9.9.4/release-notes.html">9.9.4</a>]</p>
+<p>For information about Gradle releases click <a target="_blank" href="https://gradle.org/releases/">here</a>.</p>
+</body>
+</html>
