@@ -24,6 +24,7 @@ plugins {
     id(plugs.BuildPlugins.KSP)
     id(plugs.BuildPlugins.KTLINT)
     id(plugs.BuildPlugins.SPOTLESS)
+    id(plugs.BuildPlugins.DETEKT)
 }
 
 kotlin {
