@@ -5,6 +5,8 @@ import dependencies.DependenciesVersion
 /** Test-only dependency coordinates; Compose test artifacts use the Compose BOM. */
 object TestDependencies {
     const val JUNIT = "junit:junit:${DependenciesVersion.JUNIT}"
+    const val COROUTINES_TEST =
+        "org.jetbrains.kotlinx:kotlinx-coroutines-test:${DependenciesVersion.COROUTINES}"
     const val ANDROIDX_COMPOSE_BOM = "androidx.compose:compose-bom:${DependenciesVersion.COMPOSE_BOM}"
     const val ANDROIDX_COMPOSE_UI_TEST_JUNIT4 = "androidx.compose.ui:ui-test-junit4"
     const val ANDROIDX_ESPRESSO_CORE =

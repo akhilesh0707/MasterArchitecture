@@ -5,14 +5,25 @@ plugins {
     `kotlin-dsl`
 }
 
+gradlePlugin {
+    plugins {
+        register("sharedLibrary") {
+            id = "masterarchitecture.shared-library"
+            implementationClass = "plugs.SharedLibraryGradlePlugin"
+        }
+    }
+}
+
 repositories {
     google()
     mavenCentral()
+    gradlePluginPortal()
 }
 
 dependencies {
     // Keep these plugin versions aligned with DependenciesVersion.
     api(kotlin("gradle-plugin:2.5.0"))
     api("org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.5.0")
-    implementation("com.android.tools.build:gradle:9.3.3")
+    implementation("com.android.tools.build:gradle:9.5.3")
+    implementation("com.google.devtools.ksp:symbol-processing-gradle-plugin:2.3.15")
 }

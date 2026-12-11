@@ -1,27 +1,44 @@
 import build.BuildConfig
 import build.BuildCreator
 import build.BuildDimensions
-import dependencies.Dependencies
+import dependencies.androidX
+import dependencies.coroutine
+import dependencies.debugDependencies
+import dependencies.hilt
+import dependencies.loginModule
+import dependencies.okhttp
+import dependencies.retrofit
+import dependencies.room
+import dependencies.testDependencies
+import dependencies.testImpDependencies
 import flavors.BuildFlavor
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import release.ReleaseConfig
 import signing.BuildSigning
 import signing.SigningTypes
 import test.TestBuildConfig
-import test.TestDependencies
 
 plugins {
-    // Plugin IDs are shared from buildSrc and their implementations are on its classpath.
-    id(plugs.BuildPlugins.KOTLIN_COMPOSE)
-    id(plugs.BuildPlugins.ANDROID_APPLICATION)
+    id(BuildPlugins.KOTLIN_COMPOSE)
+    id(BuildPlugins.ANDROID_APPLICATION)
+    id(BuildPlugins.KSP)
+    id(BuildPlugins.KTLINT)
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
 }
 
 android {
     namespace = BuildConfig.APP_ID
     compileSdk {
         // Compose dependencies require Android API 37.1.
-        version = release(BuildConfig.COMPILE_SDK_VERSION) {
-            minorApiLevel = BuildConfig.COMPILE_SDK_MINOR_VERSION
-        }
+        version =
+            release(BuildConfig.COMPILE_SDK_VERSION) {
+                minorApiLevel = BuildConfig.COMPILE_SDK_MINOR_VERSION
+            }
     }
 
     defaultConfig {
@@ -45,7 +62,7 @@ android {
         BuildCreator.Release(project).create(this).apply {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
             signingConfig = signingConfigs.getByName(SigningTypes.RELEASE)
         }
@@ -77,26 +94,19 @@ android {
     }
     buildFeatures {
         compose = true
-        buildConfig=true
+        buildConfig = true
     }
 }
 
 dependencies {
-    // The Compose BOM keeps Compose library versions aligned.
-    implementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
-    implementation(Dependencies.ANDROIDX_ACTIVITY_COMPOSE)
-    implementation(Dependencies.ANDROIDX_COMPOSE_MATERIAL3)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI_GRAPHICS)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING_PREVIEW)
-    implementation(Dependencies.ANDROIDX_CORE_KTX)
-    implementation(Dependencies.ANDROIDX_LIFECYCLE_RUNTIME_KTX)
-    testImplementation(TestDependencies.JUNIT)
-    // Android tests need their own BOM constraint because configurations are isolated.
-    androidTestImplementation(platform(TestDependencies.ANDROIDX_COMPOSE_BOM))
-    androidTestImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_JUNIT4)
-    androidTestImplementation(TestDependencies.ANDROIDX_ESPRESSO_CORE)
-    androidTestImplementation(TestDependencies.ANDROIDX_JUNIT)
-    debugImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_MANIFEST)
-    debugImplementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
+    loginModule()
+    androidX()
+    hilt()
+    room()
+    coroutine()
+    retrofit()
+    okhttp()
+    testDependencies()
+    testImpDependencies()
+    debugDependencies()
 }
