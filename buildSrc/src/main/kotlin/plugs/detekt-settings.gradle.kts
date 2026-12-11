@@ -75,8 +75,9 @@ tasks.register<ReportMergeTask>("reportMerge") {
 }
 
 tasks.named("detekt") {
-    dependsOn("detektBaseline")
+    dependsOn(":app:detektBaseline")
     dependsOn(":features:login:detektBaseline")
+    inputs.file(file("${rootProject.projectDir}/detekt/detekt-baseline.xml"))
 }
 
 tasks.named("preBuild") {
