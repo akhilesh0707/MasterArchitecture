@@ -28,6 +28,7 @@ class SharedLibraryGradlePlugin : Plugin<Project> {
         pluginManager.apply(BuildPlugins.SPOTLESS)
         pluginManager.apply(BuildPlugins.DETEKT)
         pluginManager.apply(BuildPlugins.UPDATE_DEPENDENCIES_VERSIONS)
+        pluginManager.apply(BuildPlugins.DOKKA_REPORT)
     }
 
     private fun Project.addAndroidConfiguration() {
