@@ -1,7 +1,7 @@
 package com.aqube.login
 
 class Test {
-    fun test() {
+    fun testa() {
         //   val room= Room.databaseBuilder()
     }
 }
