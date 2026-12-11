@@ -26,7 +26,7 @@ detekt {
 
 dependencies {
     detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:$detektVersion")
-    detektPlugins("io.nlopez.compose.rules:detekt:0.6.10")
+    detektPlugins("io.nlopez.compose.rules:detekt:0.7.0")
 }
 
 tasks.withType<Detekt>().configureEach {

@@ -19,96 +19,97 @@ import signing.SigningTypes
 import test.TestBuildConfig
 
 plugins {
-  id(plugs.BuildPlugins.KOTLIN_COMPOSE)
-  id(plugs.BuildPlugins.ANDROID_APPLICATION)
-  id(plugs.BuildPlugins.KSP)
-  id(plugs.BuildPlugins.KTLINT)
-  id(plugs.BuildPlugins.SPOTLESS)
-  id(plugs.BuildPlugins.DETEKT)
+    id(plugs.BuildPlugins.KOTLIN_COMPOSE)
+    id(plugs.BuildPlugins.ANDROID_APPLICATION)
+    id(plugs.BuildPlugins.KSP)
+    id(plugs.BuildPlugins.KTLINT)
+    id(plugs.BuildPlugins.SPOTLESS)
+    id(plugs.BuildPlugins.DETEKT)
+    id(plugs.BuildPlugins.UPDATE_DEPENDENCIES_VERSIONS)
 }
 
 kotlin {
-  compilerOptions {
-    jvmTarget.set(JvmTarget.JVM_11)
-  }
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
 }
 
 android {
-  namespace = BuildConfig.APP_ID
-  compileSdk {
-    // Compose dependencies require Android API 37.1.
-    version =
-      release(BuildConfig.COMPILE_SDK_VERSION) {
-        minorApiLevel = BuildConfig.COMPILE_SDK_MINOR_VERSION
-      }
-  }
-
-  defaultConfig {
-    applicationId = BuildConfig.APP_ID
-    minSdk = BuildConfig.MIN_SDK_VERSION
-    targetSdk = BuildConfig.TARGET_SDK_VERSION
-    versionCode = ReleaseConfig.VERSION_CODE
-    versionName = ReleaseConfig.VERSION_NAME
-    testInstrumentationRunner = TestBuildConfig.TEST_INSTRUMENTATION_RUNNER
-  }
-
-  // Create signing configs before build types reference them.
-  signingConfigs {
-    BuildSigning.Release(project).create(this)
-    BuildSigning.ReleaseExternalQA(project).create(this)
-    BuildSigning.Debug(project).create(this)
-  }
-
-  buildTypes {
-    // Build profile values are centralized in buildSrc/Build.kt.
-    BuildCreator.Release(project).create(this).apply {
-      proguardFiles(
-        getDefaultProguardFile("proguard-android-optimize.txt"),
-        "proguard-rules.pro",
-      )
-      signingConfig = signingConfigs.getByName(SigningTypes.RELEASE)
+    namespace = BuildConfig.APP_ID
+    compileSdk {
+        // Compose dependencies require Android API 37.1.
+        version =
+            release(BuildConfig.COMPILE_SDK_VERSION) {
+                minorApiLevel = BuildConfig.COMPILE_SDK_MINOR_VERSION
+            }
     }
 
-    BuildCreator.Debug(project).create(this).apply {
-      signingConfig = signingConfigs.getByName(SigningTypes.DEBUG)
+    defaultConfig {
+        applicationId = BuildConfig.APP_ID
+        minSdk = BuildConfig.MIN_SDK_VERSION
+        targetSdk = BuildConfig.TARGET_SDK_VERSION
+        versionCode = ReleaseConfig.VERSION_CODE
+        versionName = ReleaseConfig.VERSION_NAME
+        testInstrumentationRunner = TestBuildConfig.TEST_INSTRUMENTATION_RUNNER
     }
 
-    BuildCreator.ReleaseExternalQa(project).create(this).apply {
-      signingConfig = signingConfigs.getByName(SigningTypes.RELEASE_EXTERNAL_QA)
+    // Create signing configs before build types reference them.
+    signingConfigs {
+        BuildSigning.Release(project).create(this)
+        BuildSigning.ReleaseExternalQA(project).create(this)
+        BuildSigning.Debug(project).create(this)
     }
-  }
 
-  // Flavor dimensions determine which product flavor combinations Gradle creates.
-  flavorDimensions.add(BuildDimensions.APP)
-  flavorDimensions.add(BuildDimensions.STORE)
+    buildTypes {
+        // Build profile values are centralized in buildSrc/Build.kt.
+        BuildCreator.Release(project).create(this).apply {
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+            signingConfig = signingConfigs.getByName(SigningTypes.RELEASE)
+        }
 
-  // Flavor config
-  productFlavors {
-    BuildFlavor.Google.create(this)
-    BuildFlavor.Huawei.create(this)
-    BuildFlavor.Driver.create(this)
-    BuildFlavor.Client.create(this)
-  }
+        BuildCreator.Debug(project).create(this).apply {
+            signingConfig = signingConfigs.getByName(SigningTypes.DEBUG)
+        }
 
-  compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
-  }
-  buildFeatures {
-    compose = true
-    buildConfig = true
-  }
+        BuildCreator.ReleaseExternalQa(project).create(this).apply {
+            signingConfig = signingConfigs.getByName(SigningTypes.RELEASE_EXTERNAL_QA)
+        }
+    }
+
+    // Flavor dimensions determine which product flavor combinations Gradle creates.
+    flavorDimensions.add(BuildDimensions.APP)
+    flavorDimensions.add(BuildDimensions.STORE)
+
+    // Flavor config
+    productFlavors {
+        BuildFlavor.Google.create(this)
+        BuildFlavor.Huawei.create(this)
+        BuildFlavor.Driver.create(this)
+        BuildFlavor.Client.create(this)
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 }
 
 dependencies {
-  loginModule()
-  androidX()
-  hilt()
-  room()
-  coroutine()
-  retrofit()
-  okhttp()
-  testDependencies()
-  testImpDependencies()
-  debugDependencies()
+    loginModule()
+    androidX()
+    hilt()
+    room()
+    coroutine()
+    retrofit()
+    okhttp()
+    testDependencies()
+    testImpDependencies()
+    debugDependencies()
 }

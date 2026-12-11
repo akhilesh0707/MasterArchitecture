@@ -27,6 +27,7 @@ class SharedLibraryGradlePlugin : Plugin<Project> {
         pluginManager.apply(BuildPlugins.KTLINT)
         pluginManager.apply(BuildPlugins.SPOTLESS)
         pluginManager.apply(BuildPlugins.DETEKT)
+        pluginManager.apply(BuildPlugins.UPDATE_DEPENDENCIES_VERSIONS)
     }
 
     private fun Project.addAndroidConfiguration() {
