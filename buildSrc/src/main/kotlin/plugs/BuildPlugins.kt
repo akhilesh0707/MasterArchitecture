@@ -1,3 +1,5 @@
+package plugs
+
 /** Plugin IDs used by the root and app Gradle scripts. */
 object BuildPlugins {
     const val ANDROID_APPLICATION = "com.android.application"
@@ -9,4 +11,5 @@ object BuildPlugins {
     const val KSP = "com.google.devtools.ksp"
     const val HILT = "com.google.dagger.hilt.android"
     const val KTLINT = "ktlint-settings"
+    const val SPOTLESS = "spotless-settings"
 }

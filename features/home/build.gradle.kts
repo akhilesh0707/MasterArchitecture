@@ -7,8 +7,8 @@ import dependencies.testDependencies
 import dependencies.testImpDependencies
 
 plugins {
-    id(BuildPlugins.ANDROID_LIBRARY)
-    id(BuildPlugins.KSP)
+    id(plugs.BuildPlugins.ANDROID_LIBRARY)
+    id(plugs.BuildPlugins.KSP)
 }
 
 android {

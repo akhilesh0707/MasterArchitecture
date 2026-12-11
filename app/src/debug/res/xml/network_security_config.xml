@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
@@ -9,7 +9,9 @@
     <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">test.myapp.com</domain>
         <pin-set>
-            <pin digest="SHA-256">46YGkdskagfgsafgsfdagsfaggasOspdspskkdsgRgDebug=</pin>
+            <pin digest="SHA-256">
+                46YGkdskagfgsafgsfdagsfaggasOspdspskkdsgRgDebug=
+            </pin>
         </pin-set>
     </domain-config>
 </network-security-config>

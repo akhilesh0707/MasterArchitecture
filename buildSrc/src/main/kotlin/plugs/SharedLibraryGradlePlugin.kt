@@ -25,6 +25,7 @@ class SharedLibraryGradlePlugin : Plugin<Project> {
         pluginManager.apply(BuildPlugins.KOTLIN_COMPOSE)
         pluginManager.apply(BuildPlugins.KSP)
         pluginManager.apply(BuildPlugins.KTLINT)
+        pluginManager.apply(BuildPlugins.SPOTLESS)
     }
 
     private fun Project.addAndroidConfiguration() {
