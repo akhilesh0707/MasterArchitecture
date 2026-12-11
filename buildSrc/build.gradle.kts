@@ -26,5 +26,7 @@ dependencies {
     api("org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.5.0")
     implementation("com.android.tools.build:gradle:9.5.3")
     implementation("com.google.devtools.ksp:symbol-processing-gradle-plugin:2.3.15")
-    implementation("com.diffplug.spotless:spotless-plugin-gradle:8.12.0")
+    implementation("com.diffplug.spotless:spotless-plugin-gradle:8.12.0") // Spotless
+    implementation("io.gitlab.arturbosch.detekt:detekt-gradle-plugin:1.23.8") // <-- Change to detekt-gradle-plugin
 }
+
