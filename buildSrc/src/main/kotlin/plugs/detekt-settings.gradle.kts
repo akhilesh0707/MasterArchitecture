@@ -14,7 +14,7 @@ detekt {
     config.setFrom("${rootProject.projectDir}/detekt/detekt-config.yml")
     buildUponDefaultConfig = false
     allRules = false
-    baseline = file("${rootProject.projectDir}/detekt/detekt-baseline.xml")
+    baseline = file("${rootProject.projectDir}/detekt/${project.name}/detekt-baseline.xml")
     disableDefaultRuleSets = false
     debug = false
     ignoreFailures = false
@@ -41,23 +41,23 @@ tasks.withType<Detekt>().configureEach {
     reports {
         xml {
             required.set(true)
-            outputLocation.set(file("${rootProject.projectDir}/detekt/detekt-report.xml"))
+            outputLocation.set(file("${rootProject.projectDir}/detekt/${project.name}/detekt-report.xml"))
         }
         html {
             required.set(true)
-            outputLocation.set(file("${rootProject.projectDir}/detekt/detekt-report.html"))
+            outputLocation.set(file("${rootProject.projectDir}/detekt/${project.name}/detekt-report.html"))
         }
         sarif {
             required.set(true)
-            outputLocation.set(file("${rootProject.projectDir}/detekt/detekt-report.sarif"))
+            outputLocation.set(file("${rootProject.projectDir}/detekt/${project.name}/detekt-report.sarif"))
         }
         md {
             required.set(true)
-            outputLocation.set(file("${rootProject.projectDir}/detekt/detekt-report.md"))
+            outputLocation.set(file("${rootProject.projectDir}/detekt/${project.name}/detekt-report.md"))
         }
         txt {
             required.set(true)
-            outputLocation.set(file("${rootProject.projectDir}/detekt/detekt-report.txt"))
+            outputLocation.set(file("${rootProject.projectDir}/detekt/${project.name}/detekt-report.txt"))
         }
     }
     jvmTarget = JavaVersion.VERSION_11.toString()
@@ -75,9 +75,8 @@ tasks.register<ReportMergeTask>("reportMerge") {
 }
 
 tasks.named("detekt") {
-    dependsOn(":app:detektBaseline")
-    dependsOn(":features:login:detektBaseline")
-    inputs.file(file("${rootProject.projectDir}/detekt/detekt-baseline.xml"))
+   // dependsOn(":app:detektBaseline")
+   // dependsOn(":features:login:detektBaseline")
 }
 
 tasks.named("preBuild") {
