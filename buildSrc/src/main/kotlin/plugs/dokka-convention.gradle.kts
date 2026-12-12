@@ -31,7 +31,6 @@ dokka {
         if (basicSample.exists()) samples.from(basicSample)
         if (advancedSample.exists()) samples.from(advancedSample)
 
-        val relativeModulePath = project.projectDir.relativeTo(rootProject.projectDir).path
         sourceLink {
             localDirectory.set(file("src/main/kotlin"))
             remoteUrl.set(
