@@ -111,7 +111,7 @@ android {
 dependencies {
   homeModule()
   loginModule()
-  dataModule()
+  dataModule() // not needed for testing added here
   domainModule()
   presentationModule()
   androidX()
