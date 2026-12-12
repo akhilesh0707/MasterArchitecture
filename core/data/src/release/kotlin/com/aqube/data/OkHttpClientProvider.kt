@@ -1,13 +1,22 @@
 package com.aqube.data
 
+import okhttp3.CertificatePinner
+import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 
-class OkHttpClientProvider : OkHttpClientProviderInterface{
+class OkHttpClientProvider : OkHttpClientProviderInterface {
+    private var dispatcher = Dispatcher()
+
     override fun getOkHttpClient(pin: String): OkHttpClient.Builder {
-        TODO("Not yet implemented")
+        val certificatePinner = CertificatePinner.Builder().add("*.yourdomain.com", pin).build()
+
+        val builder = OkHttpClient.Builder()
+        builder.dispatcher(dispatcher)
+        builder.certificatePinner(certificatePinner)
+        return builder
     }
 
     override fun cancelAllRequests() {
-        TODO("Not yet implemented")
+        dispatcher.cancelAll()
     }
 }
