@@ -74,10 +74,22 @@ tasks.register<ReportMergeTask>("reportMerge") {
     dependsOn("detekt")
 }
 
+/*
+In Gradle with Detekt, the detektBaseline task is used to create or update a baseline file.
+ The baseline file is a record of existing issues in the codebase that you want to exclude
+  from being reported as new issues in future Detekt runs.
+   This is particularly useful when you are introducing Detekt to an existing codebase,
+ as it allows you to focus on new issues rather than addressing existing ones immediately
+
 tasks.named("detekt") {
-   // dependsOn(":app:detektBaseline")
-   // dependsOn(":features:login:detektBaseline")
+    dependsOn("detektBaseline")
+    dependsOn(":features:login:detektBaseline")
+    dependsOn(":features:home:detektBaseline")
+    dependsOn(":core:data:detektBaseline")
+    dependsOn(":core:domain:detektBaseline")
+    dependsOn(":core:presentation:detektBaseline")
 }
+*/
 
 tasks.named("preBuild") {
     dependsOn("detekt")
