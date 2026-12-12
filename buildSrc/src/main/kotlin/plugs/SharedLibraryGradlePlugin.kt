@@ -24,7 +24,7 @@ class SharedLibraryGradlePlugin : Plugin<Project> {
     private fun Project.addPluginConfiguration() {
         pluginManager.apply(BuildPlugins.KOTLIN_COMPOSE)
         pluginManager.apply(BuildPlugins.KSP)
-        pluginManager.apply(BuildPlugins.KTLINT)
+       /* pluginManager.apply(BuildPlugins.KTLINT)*/// removed kt lint as we have spotless and detekt
         pluginManager.apply(BuildPlugins.SPOTLESS)
         pluginManager.apply(BuildPlugins.DETEKT)
         pluginManager.apply(BuildPlugins.UPDATE_DEPENDENCIES_VERSIONS)

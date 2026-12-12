@@ -3,11 +3,14 @@ import build.BuildCreator
 import build.BuildDimensions
 import dependencies.androidX
 import dependencies.coroutine
+import dependencies.dataModule
 import dependencies.debugDependencies
+import dependencies.domainModule
 import dependencies.hilt
 import dependencies.homeModule
 import dependencies.loginModule
 import dependencies.okhttp
+import dependencies.presentationModule
 import dependencies.retrofit
 import dependencies.room
 import dependencies.testDependencies
@@ -23,7 +26,7 @@ plugins {
   id(plugs.BuildPlugins.KOTLIN_COMPOSE)
   id(plugs.BuildPlugins.ANDROID_APPLICATION)
   id(plugs.BuildPlugins.KSP)
-  id(plugs.BuildPlugins.KTLINT)
+  // id(plugs.BuildPlugins.KTLINT) removed ktlint as we have spotless and detekt
   id(plugs.BuildPlugins.SPOTLESS)
   id(plugs.BuildPlugins.DETEKT)
   id(plugs.BuildPlugins.UPDATE_DEPENDENCIES_VERSIONS)
@@ -67,7 +70,7 @@ android {
     BuildCreator.Release(project).create(this).apply {
       proguardFiles(
         getDefaultProguardFile("proguard-android-optimize.txt"),
-        "proguard-rules.pro",
+        "proguard-rules.pro"
       )
       signingConfig = signingConfigs.getByName(SigningTypes.RELEASE)
     }
@@ -106,6 +109,9 @@ android {
 dependencies {
   homeModule()
   loginModule()
+  dataModule()
+  domainModule()
+  presentationModule()
   androidX()
   hilt()
   room()

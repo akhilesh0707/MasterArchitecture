@@ -3,16 +3,16 @@ import dependencies.testDependencies
 import dependencies.testImpDependencies
 
 plugins {
-    id(plugs.BuildPlugins.ANDROID_LIBRARY)
-    id(plugs.BuildPlugins.SHARED_LIBRARY)
+  id(plugs.BuildPlugins.ANDROID_LIBRARY)
+  id(plugs.BuildPlugins.SHARED_LIBRARY)
 }
 
 android {
-    namespace = "com.aqube.data"
+  namespace = "com.aqube.data"
 }
 
 dependencies {
-    testDependencies()
-    testImpDependencies()
-    debugDependencies()
+  testDependencies()
+  testImpDependencies()
+  debugDependencies()
 }
