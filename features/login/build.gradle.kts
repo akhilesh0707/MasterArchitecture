@@ -1,5 +1,6 @@
 import dependencies.androidX
 import dependencies.coroutine
+import dependencies.dataModule
 import dependencies.debugDependencies
 import dependencies.hilt
 import dependencies.retrofit
@@ -17,6 +18,7 @@ android {
 }
 
 dependencies {
+  dataModule()
   androidX()
   hilt()
   retrofit()
