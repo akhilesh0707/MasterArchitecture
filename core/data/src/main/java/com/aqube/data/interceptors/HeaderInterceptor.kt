@@ -1,4 +1,4 @@
-package com.aqube.data
+package com.aqube.data.interceptors
 
 import java.util.Locale
 import okhttp3.Interceptor

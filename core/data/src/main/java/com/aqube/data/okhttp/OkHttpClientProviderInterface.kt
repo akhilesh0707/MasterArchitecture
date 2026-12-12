@@ -1,4 +1,4 @@
-package com.aqube.data
+package com.aqube.data.okhttp
 
 import okhttp3.OkHttpClient
 

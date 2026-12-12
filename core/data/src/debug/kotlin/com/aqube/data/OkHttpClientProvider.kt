@@ -1,5 +1,6 @@
 package com.aqube.data
 
+import com.aqube.data.okhttp.OkHttpClientProviderInterface
 import java.security.SecureRandom
 import java.security.cert.CertificateException
 import java.security.cert.X509Certificate

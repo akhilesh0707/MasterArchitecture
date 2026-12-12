@@ -9,54 +9,55 @@ import extensions.getLocalProperty
 import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.Project
 
-sealed class BuildCreator(val name: String) {
+sealed class BuildCreator private constructor(
+    val name: String,
+    private val buildConfigValues: BuildConfigValues,
+) {
     abstract fun create(nameContainer: NamedDomainObjectContainer<ApplicationBuildType>): ApplicationBuildType
+
     abstract fun createLibrary(nameContainer: NamedDomainObjectContainer<LibraryBuildType>): LibraryBuildType
 
-    class Debug(private val project: Project) : BuildCreator(BuildTypes.DEBUG) {
-        override fun create(nameContainer: NamedDomainObjectContainer<ApplicationBuildType>): ApplicationBuildType {
-            return nameContainer.getByName(name) {
+    protected fun ApplicationBuildType.configureBuildConfig() = buildConfigValues.applyTo(this)
+
+    protected fun LibraryBuildType.configureBuildConfig() = buildConfigValues.applyTo(this)
+
+    class Debug(project: Project) : BuildCreator(
+        BuildTypes.DEBUG,
+        project.buildConfigValues(
+            baseUrlProperty = "dev.debug_endpoint",
+            mapKeyProperty = "dev.map_key",
+            pinCertificateProperty = "dev.project.certificate_pin",
+        ),
+    ) {
+        override fun create(nameContainer: NamedDomainObjectContainer<ApplicationBuildType>) =
+            nameContainer.getByName(name) {
                 isMinifyEnabled = Build.Debug.isMinifyEnabled
                 enableUnitTestCoverage = Build.Debug.enableUnitTestCoverage
                 isDebuggable = Build.Debug.isDebuggable
                 versionNameSuffix = Build.Debug.versionNameSuffix
                 applicationIdSuffix = Build.Debug.applicationIdSuffix
                 isShrinkResources = Build.Debug.isShrinkResources
-
-                buildConfigStringField(
-                    BuildVariables.BASE_URL,
-                    project.getLocalProperty("dev.debug_endpoint")
-                )
-                buildConfigIntField(
-                    BuildVariables.DB_VERSION,
-                    project.getLocalProperty("dev.db_version")
-                )
-                buildConfigBooleanField(
-                    BuildVariables.CAN_CLEAR_CACHE,
-                    project.getLocalProperty("dev.clear_cache")
-                )
-                buildConfigStringField(
-                    BuildVariables.MAP_KEY,
-                    project.getLocalProperty("dev.map_key")
-                )
-                buildConfigStringField(
-                    BuildVariables.PIN_CERTIFICATE,
-                    project.getLocalProperty("dev.project.certificate_pin")
-                )
+                configureBuildConfig()
             }
-        }
 
-        override fun createLibrary(nameContainer: NamedDomainObjectContainer<LibraryBuildType>): LibraryBuildType {
-            return nameContainer.getByName(name) {
+        override fun createLibrary(nameContainer: NamedDomainObjectContainer<LibraryBuildType>) =
+            nameContainer.getByName(name) {
                 isMinifyEnabled = Build.Debug.isMinifyEnabled
                 enableUnitTestCoverage = Build.Debug.enableUnitTestCoverage
+                configureBuildConfig()
             }
-        }
     }
 
-    class Release(private val project: Project) : BuildCreator(BuildTypes.RELEASE) {
-        override fun create(nameContainer: NamedDomainObjectContainer<ApplicationBuildType>): ApplicationBuildType {
-            return nameContainer.getByName(name) {
+    class Release(project: Project) : BuildCreator(
+        BuildTypes.RELEASE,
+        project.buildConfigValues(
+            baseUrlProperty = "dev.prod_endpoint",
+            mapKeyProperty = "release.map_key",
+            pinCertificateProperty = "release.project.certificate_pin",
+        ),
+    ) {
+        override fun create(nameContainer: NamedDomainObjectContainer<ApplicationBuildType>) =
+            nameContainer.getByName(name) {
                 isMinifyEnabled = Build.Release.isMinifyEnabled
                 enableUnitTestCoverage = Build.Release.enableUnitTestCoverage
                 isShrinkResources = Build.Release.isShrinkResources
@@ -64,77 +65,77 @@ sealed class BuildCreator(val name: String) {
                 optimization {
                     enable = Build.Release.isOptimizationEnabled
                 }
-
-                buildConfigStringField(
-                    BuildVariables.BASE_URL,
-                    project.getLocalProperty("dev.prod_endpoint")
-                )
-                buildConfigIntField(
-                    BuildVariables.DB_VERSION,
-                    project.getLocalProperty("dev.db_version")
-                )
-                buildConfigBooleanField(
-                    BuildVariables.CAN_CLEAR_CACHE,
-                    project.getLocalProperty("dev.clear_cache")
-                )
-                buildConfigStringField(
-                    BuildVariables.MAP_KEY,
-                    project.getLocalProperty("release.map_key")
-                )
-                buildConfigStringField(
-                    BuildVariables.PIN_CERTIFICATE,
-                    project.getLocalProperty("release.project.certificate_pin")
-                )
+                configureBuildConfig()
             }
-        }
 
-        override fun createLibrary(nameContainer: NamedDomainObjectContainer<LibraryBuildType>): LibraryBuildType {
-            return nameContainer.getByName(name) {
+        override fun createLibrary(nameContainer: NamedDomainObjectContainer<LibraryBuildType>) =
+            nameContainer.getByName(name) {
                 isMinifyEnabled = Build.Release.isMinifyEnabled
                 enableUnitTestCoverage = Build.Release.enableUnitTestCoverage
+                configureBuildConfig()
             }
-        }
     }
 
-    class ReleaseExternalQa(private val project: Project) : BuildCreator(BuildTypes.RELEASE_EXTERNAL_QA) {
-        override fun create(nameContainer: NamedDomainObjectContainer<ApplicationBuildType>): ApplicationBuildType {
-            return nameContainer.create(name) {
+    class ReleaseExternalQa(project: Project) : BuildCreator(
+        BuildTypes.RELEASE_EXTERNAL_QA,
+        project.buildConfigValues(
+            baseUrlProperty = "dev.qa_endpoint",
+            mapKeyProperty = "dev.map_key",
+            pinCertificateProperty = "dev.project.certificate_pin",
+        ),
+    ) {
+        override fun create(nameContainer: NamedDomainObjectContainer<ApplicationBuildType>) =
+            nameContainer.create(name) {
                 isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
                 enableUnitTestCoverage = Build.ReleaseExternalQA.enableUnitTestCoverage
                 isDebuggable = Build.ReleaseExternalQA.isDebuggable
                 versionNameSuffix = Build.ReleaseExternalQA.versionNameSuffix
                 applicationIdSuffix = Build.ReleaseExternalQA.applicationIdSuffix
-                isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
                 isShrinkResources = Build.ReleaseExternalQA.isShrinkResources
-
-                buildConfigStringField(
-                    BuildVariables.BASE_URL,
-                    project.getLocalProperty("dev.qa_endpoint")
-                )
-                buildConfigIntField(
-                    BuildVariables.DB_VERSION,
-                    project.getLocalProperty("dev.db_version")
-                )
-                buildConfigBooleanField(
-                    BuildVariables.CAN_CLEAR_CACHE,
-                    project.getLocalProperty("dev.clear_cache")
-                )
-                buildConfigStringField(
-                    BuildVariables.MAP_KEY,
-                    project.getLocalProperty("dev.map_key")
-                )
-                buildConfigStringField(
-                    BuildVariables.PIN_CERTIFICATE,
-                    project.getLocalProperty("dev.project.certificate_pin")
-                )
+                configureBuildConfig()
             }
-        }
 
-        override fun createLibrary(nameContainer: NamedDomainObjectContainer<LibraryBuildType>): LibraryBuildType {
-            return nameContainer.create(name) {
+        override fun createLibrary(nameContainer: NamedDomainObjectContainer<LibraryBuildType>) =
+            nameContainer.create(name) {
                 isMinifyEnabled = Build.ReleaseExternalQA.isMinifyEnabled
                 enableUnitTestCoverage = Build.ReleaseExternalQA.enableUnitTestCoverage
+                configureBuildConfig()
             }
-        }
     }
 }
+
+private data class BuildConfigValues(
+    val baseUrl: String,
+    val dbVersion: String,
+    val canClearCache: String,
+    val mapKey: String,
+    val pinCertificate: String,
+) {
+    fun applyTo(buildType: ApplicationBuildType) {
+        buildType.buildConfigStringField(BuildVariables.BASE_URL, baseUrl)
+        buildType.buildConfigIntField(BuildVariables.DB_VERSION, dbVersion)
+        buildType.buildConfigBooleanField(BuildVariables.CAN_CLEAR_CACHE, canClearCache)
+        buildType.buildConfigStringField(BuildVariables.MAP_KEY, mapKey)
+        buildType.buildConfigStringField(BuildVariables.PIN_CERTIFICATE, pinCertificate)
+    }
+
+    fun applyTo(buildType: LibraryBuildType) {
+        buildType.buildConfigStringField(BuildVariables.BASE_URL, baseUrl)
+        buildType.buildConfigIntField(BuildVariables.DB_VERSION, dbVersion)
+        buildType.buildConfigBooleanField(BuildVariables.CAN_CLEAR_CACHE, canClearCache)
+        buildType.buildConfigStringField(BuildVariables.MAP_KEY, mapKey)
+        buildType.buildConfigStringField(BuildVariables.PIN_CERTIFICATE, pinCertificate)
+    }
+}
+
+private fun Project.buildConfigValues(
+    baseUrlProperty: String,
+    mapKeyProperty: String,
+    pinCertificateProperty: String,
+) = BuildConfigValues(
+    baseUrl = getLocalProperty(baseUrlProperty),
+    dbVersion = getLocalProperty("dev.db_version"),
+    canClearCache = getLocalProperty("dev.clear_cache"),
+    mapKey = getLocalProperty(mapKeyProperty),
+    pinCertificate = getLocalProperty(pinCertificateProperty),
+)
