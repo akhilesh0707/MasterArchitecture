@@ -17,6 +17,7 @@ object DependenciesVersion {
     const val RETROFIT ="3.0.0"
     const val OKHTTP ="5.5.1"
     const val HILT = "2.61"
+    const val HILT_COMPOSE="1.4.0"
     const val ROOM = "2.8.5"
 
 }

@@ -54,6 +54,11 @@ fun DependencyHandler.okhttp() {
 fun DependencyHandler.hilt() {
     implementation(Dependencies.HILT_ANDROID)
     ksp(Dependencies.HILT_COMPILER)
+    ksp(Dependencies.ANDROIDX_HILT_COMPILER)
+}
+
+fun DependencyHandler.hiltCompose() {
+    implementation(Dependencies.HILT_NAVIGATION_COMPOSE)
 }
 
 fun DependencyHandler.room() {

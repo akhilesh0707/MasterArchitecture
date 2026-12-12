@@ -16,10 +16,12 @@ object Dependencies {
     const val ANDROIDX_COMPOSE_MATERIAL3 = "androidx.compose.material3:material3"
 
     // Hilt
-    val HILT_ANDROID = "com.google.dagger:hilt-android:${DependenciesVersion.HILT}"
-    val HILT_COMPILER = "com.google.dagger:hilt-compiler:${DependenciesVersion.HILT}"
-    val HILT_ANDROID_AGP =
-        "com.google.dagger:hilt-android-gradle-plugin:${DependenciesVersion.HILT}"
+    const val HILT_ANDROID = "com.google.dagger:hilt-android:${DependenciesVersion.HILT}"
+    const val HILT_COMPILER = "com.google.dagger:hilt-compiler:${DependenciesVersion.HILT}"
+    const val ANDROIDX_HILT_COMPILER = "androidx.hilt:hilt-compiler:${DependenciesVersion.HILT_COMPOSE}"
+
+    // Hilt Compose
+    const val HILT_NAVIGATION_COMPOSE = "androidx.hilt:hilt-navigation-compose:${DependenciesVersion.HILT_COMPOSE}"
 
     // Retrofit and OKHttps
     const val RETROFIT = "com.squareup.retrofit2:retrofit:${DependenciesVersion.RETROFIT}"
