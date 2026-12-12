@@ -15,25 +15,24 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 class ConfigModule {
 
-    @Provides
-    @Singleton
-    @Named(LANGUAGE_TAG)
-    fun provideLanguage(): () -> Locale {
-        return { Locale.ENGLISH } // TODO Update it later to make this dynamic
-    }
+  @Provides
+  @Singleton
+  @Named(LANGUAGE_TAG)
+  fun provideLanguage(): () -> Locale {
+    return { Locale.ENGLISH } // TODO Update it later to make this dynamic
+  }
 
-    @Provides
-    @Singleton
-    @Named(ACCESS_TOKEN_TAG)
-    fun provideAccessToken(): () -> String {
-        return { "" } // TODO Update it later to make this dynamic
-    }
+  @Provides
+  @Singleton
+  @Named(ACCESS_TOKEN_TAG)
+  fun provideAccessToken(): () -> String {
+    return { "" } // TODO Update it later to make this dynamic
+  }
 
-    @Provides
-    @Singleton
-    @Named(CLIENT_ID_TAG)
-    fun provideClientId(): String {
-        return "" // TODO Update it later to make this dynamic
-    }
-
+  @Provides
+  @Singleton
+  @Named(CLIENT_ID_TAG)
+  fun provideClientId(): String {
+    return "" // TODO Update it later to make this dynamic
+  }
 }

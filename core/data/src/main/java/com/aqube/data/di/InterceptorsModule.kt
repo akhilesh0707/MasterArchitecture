@@ -13,46 +13,46 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import okhttp3.Interceptor
-import okhttp3.logging.HttpLoggingInterceptor
 import java.util.Locale
 import javax.inject.Named
 import javax.inject.Singleton
+import okhttp3.Interceptor
+import okhttp3.logging.HttpLoggingInterceptor
 
 @Module
 @InstallIn(SingletonComponent::class)
 class InterceptorsModule {
 
-    @Provides
-    @Singleton
-    @Named(HEADER_INTERCEPTOR_TAG)
-    fun provideHeaderInterceptor(
-        @Named(CLIENT_ID_TAG) clientId: String,
-        @Named(ACCESS_TOKEN_TAG) accessToken: () -> String,
-        @Named(LANGUAGE_TAG) language: () -> Locale
-    ): Interceptor =
-        HeaderInterceptor(
-            clientId = clientId,
-            accessTokenProvider = accessToken,
-            languageProvider = language
-        )
+  @Provides
+  @Singleton
+  @Named(HEADER_INTERCEPTOR_TAG)
+  fun provideHeaderInterceptor(
+    @Named(CLIENT_ID_TAG) clientId: String,
+    @Named(ACCESS_TOKEN_TAG) accessToken: () -> String,
+    @Named(LANGUAGE_TAG) language: () -> Locale
+  ): Interceptor =
+    HeaderInterceptor(
+      clientId = clientId,
+      accessTokenProvider = accessToken,
+      languageProvider = language
+    )
 
-    @Provides
-    @Singleton
-    @Named(OKHTTP_LOGGING_INTERCEPTOR_TAG)
-    fun provideOkHttpLoggingInterceptor(): Interceptor {
-        val interceptor = HttpLoggingInterceptor()
-        interceptor.level = if (BuildConfig.DEBUG) {
-            HttpLoggingInterceptor.Level.BODY
-        } else {
-            HttpLoggingInterceptor.Level.NONE
-        }
-        // Remove header from log it build is not debug for sensitive data
-        // Redact any header which contain sensitive data.
-        if (!BuildConfig.DEBUG) {
-            interceptor.redactHeader(CLIENT_ID_HEADER)
-            interceptor.redactHeader(AUTHORIZATION_HEADER)
-        }
-        return interceptor
+  @Provides
+  @Singleton
+  @Named(OKHTTP_LOGGING_INTERCEPTOR_TAG)
+  fun provideOkHttpLoggingInterceptor(): Interceptor {
+    val interceptor = HttpLoggingInterceptor()
+    interceptor.level = if (BuildConfig.DEBUG) {
+      HttpLoggingInterceptor.Level.BODY
+    } else {
+      HttpLoggingInterceptor.Level.NONE
     }
+    // Remove header from log it build is not debug for sensitive data
+    // Redact any header which contain sensitive data.
+    if (!BuildConfig.DEBUG) {
+      interceptor.redactHeader(CLIENT_ID_HEADER)
+      interceptor.redactHeader(AUTHORIZATION_HEADER)
+    }
+    return interceptor
+  }
 }
