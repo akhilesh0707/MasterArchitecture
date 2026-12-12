@@ -16,10 +16,6 @@ android {
 }
 
 dependencies {
-    androidX()
-    hilt()
-    room()
-    coroutine()
     testDependencies()
     testImpDependencies()
     debugDependencies()
