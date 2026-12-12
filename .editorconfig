@@ -1,10 +1,22 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
 [*.{kt,kts}]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+ktlint_code_style = android_studio
+ktlint_standard = enabled
+ktlint_standard_no-unused-imports = enabled
 ktlint_function_signature_body_expression_wrapping = always
 ktlint_function_naming_ignore_when_annotated_with = Composable
-ktlint_standard_no-unused-imports = enabled
 # disabled_rules=no-wildcard-imports
-ktlint_standard= enabled
-
 # Disable all rules from the `standard` rule set provided by KtLint
 # ktlint_standard_final-newline = enabled # Enables the `final-newline` rule in the `standard` rule set provided by KtLint
 # ktlint_experimental = enabled # Enable rules marked as experimental for all rule sets that are enabled

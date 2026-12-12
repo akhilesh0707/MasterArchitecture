@@ -7,36 +7,20 @@ import dependencies.testDependencies
 import dependencies.testImpDependencies
 
 plugins {
-    id(plugs.BuildPlugins.ANDROID_LIBRARY)
-    id(plugs.BuildPlugins.KSP)
+  id(plugs.BuildPlugins.ANDROID_LIBRARY)
+  id(plugs.BuildPlugins.SHARED_LIBRARY)
 }
 
 android {
-    namespace = "com.aqube.home"
-    compileSdk {
-        version = release(37) {
-            minorApiLevel = 1
-        }
-    }
-
-    defaultConfig {
-        minSdk = 24
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
+  namespace = "com.aqube.home"
 }
 
 dependencies {
-    androidX()
-    hilt()
-    room()
-    coroutine()
-    testDependencies()
-    testImpDependencies()
-    debugDependencies()
+  androidX()
+  hilt()
+  room()
+  coroutine()
+  testDependencies()
+  testImpDependencies()
+  debugDependencies()
 }
