@@ -4,87 +4,88 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import okhttp3.Call
-import okhttp3.Interceptor
-import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import javax.inject.Named
 import javax.inject.Singleton
+import okhttp3.Call
+import okhttp3.Interceptor
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 
 @Module
 @InstallIn(SingletonComponent::class)
 class NetworkModule {
 
-    @Provides
-    @Singleton
-    @Named("Language")
-    fun provideLanguage(): () -> Locale {
-        return { Locale.ENGLISH } // TODO Update it later to make this dynamic
+  @Provides
+  @Singleton
+  @Named("Language")
+  fun provideLanguage(): () -> Locale {
+    return { Locale.ENGLISH } // TODO Update it later to make this dynamic
+  }
+
+  @Provides
+  @Singleton
+  @Named("AccessToken")
+  fun provideAccessToken(): () -> String {
+    return { "" } // TODO Update it later to make this dynamic
+  }
+
+  @Provides
+  @Singleton
+  @Named("ClientId")
+  fun provideClientId(): String {
+    return "" // TODO Update it later to make this dynamic
+  }
+
+  @Provides
+  @Singleton
+  @Named("HeaderInterceptor")
+  fun provideHeaderInterceptor(
+    @Named("ClientId") clientId: String,
+    @Named("AccessToken") accessToken: () -> String,
+    @Named("Language") language: () -> Locale
+  ): Interceptor =
+    HeaderInterceptor(
+      clientId = clientId,
+      accessTokenProvider = accessToken,
+      languageProvider = language
+    )
+
+  @Provides
+  @Singleton
+  @Named("OkHttpLoggingInterceptor")
+  fun provideOkHttpLoggingInterceptor(): Interceptor {
+    val interceptor = HttpLoggingInterceptor()
+    interceptor.level = if (BuildConfig.DEBUG) {
+      HttpLoggingInterceptor.Level.BODY
+    } else {
+      HttpLoggingInterceptor.Level.NONE
     }
-
-    @Provides
-    @Singleton
-    @Named("AccessToken")
-    fun provideAccessToken(): () -> String {
-        return { "" } // TODO Update it later to make this dynamic
+    // Remove header from log it build is not debug for sensitive data
+    // Redact any header which contain sensitive data.
+    if (!BuildConfig.DEBUG) {
+      interceptor.redactHeader(CLIENT_ID_HEADER)
+      interceptor.redactHeader(AUTHORIZATION_HEADER)
     }
+    return interceptor
+  }
 
-    @Provides
-    @Singleton
-    @Named("ClientId")
-    fun provideClientId(): String {
-        return ""  // TODO Update it later to make this dynamic
-    }
+  @Provides
+  @Singleton
+  fun provideOkHttpClientProvider(): OkHttpClientProviderInterface =
+    OkHttpClientProvider()
 
-    @Provides
-    @Singleton
-    @Named("HeaderInterceptor")
-    fun provideHeaderInterceptor(
-        @Named("ClientId") clientId: String,
-        @Named("AccessToken") accessToken: () -> String,
-        @Named("Language") language: () -> Locale
-    ): Interceptor {
-        return HeaderInterceptor(
-            clientId = clientId,
-            accessTokenProvider = accessToken,
-            languageProvider = language
-        )
-    }
-
-    @Provides
-    @Singleton
-    @Named("OkHttpLoggingInterceptor")
-    fun provideOkHttpLoggingInterceptor(): Interceptor {
-        val interceptor = HttpLoggingInterceptor()
-        interceptor.level = if (BuildConfig.DEBUG) {
-            HttpLoggingInterceptor.Level.BODY
-        } else {
-            HttpLoggingInterceptor.Level.NONE
-        }
-        // Remove header from log it build is not debug for sensitive data
-        // Redact any header which contain sensitive data.
-        if (!BuildConfig.DEBUG) {
-            interceptor.redactHeader(CLIENT_ID_HEADER)
-            interceptor.redactHeader(AUTHORIZATION_HEADER)
-        }
-        return interceptor
-    }
-
-    @Provides
-    @Singleton
-    fun provideOkHttpCallFactory(interceptor: Interceptor): Call.Factory {
-        return OkHttpClient.Builder()
-            .addInterceptor(interceptor)
-            .retryOnConnectionFailure(true)
-            .followRedirects(false)
-            .followSslRedirects(false)
-            .connectTimeout(60, TimeUnit.SECONDS)
-            .readTimeout(60, TimeUnit.SECONDS)
-            .writeTimeout(60, TimeUnit.SECONDS)
-            .build()
-    }
-
-
+  @Provides
+  @Singleton
+  fun provideOkHttpCallFactory(interceptor: Interceptor): Call.Factory =
+    OkHttpClient.Builder()
+      .addInterceptor(interceptor)
+      .retryOnConnectionFailure(true)
+      .followRedirects(false)
+      .followSslRedirects(false)
+      .connectTimeout(60, TimeUnit.SECONDS)
+      .readTimeout(60, TimeUnit.SECONDS)
+      .writeTimeout(60, TimeUnit.SECONDS)
+      .build()
 }
