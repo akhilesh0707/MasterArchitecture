@@ -29,6 +29,7 @@ fun DependencyHandler.testImpDependencies() {
 }
 
 fun DependencyHandler.debugDependencies() {
+    platformImplementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
     debugImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_MANIFEST)
     debugImplementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
 }
@@ -61,10 +62,11 @@ fun DependencyHandler.room() {
     ksp(Dependencies.ROOM_COMPILER)
 }
 
-fun DependencyHandler.loginModule() {
-    moduleImplementation(project(":features:login"))
-}
+// Core modules
+fun DependencyHandler.dataModule() = moduleImplementation(project(":core:data"))
+fun DependencyHandler.domainModule() = moduleImplementation(project(":core:domain"))
+fun DependencyHandler.presentationModule() = moduleImplementation(project(":core:presentation"))
 
-fun DependencyHandler.homeModule() {
-    moduleImplementation(project(":features:home"))
-}
+// Feature modules
+fun DependencyHandler.loginModule() = moduleImplementation(project(":features:login"))
+fun DependencyHandler.homeModule() = moduleImplementation(project(":features:home"))

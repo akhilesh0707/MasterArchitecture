@@ -1,8 +1,4 @@
-import dependencies.androidX
-import dependencies.coroutine
 import dependencies.debugDependencies
-import dependencies.hilt
-import dependencies.room
 import dependencies.testDependencies
 import dependencies.testImpDependencies
 

@@ -7,20 +7,20 @@ import dependencies.testDependencies
 import dependencies.testImpDependencies
 
 plugins {
-    id(plugs.BuildPlugins.ANDROID_LIBRARY)
-    id(plugs.BuildPlugins.SHARED_LIBRARY)
+  id(plugs.BuildPlugins.ANDROID_LIBRARY)
+  id(plugs.BuildPlugins.SHARED_LIBRARY)
 }
 
 android {
-    namespace = "com.aqube.home"
+  namespace = "com.aqube.home"
 }
 
 dependencies {
-    androidX()
-    hilt()
-    room()
-    coroutine()
-    testDependencies()
-    testImpDependencies()
-    debugDependencies()
+  androidX()
+  hilt()
+  room()
+  coroutine()
+  testDependencies()
+  testImpDependencies()
+  debugDependencies()
 }

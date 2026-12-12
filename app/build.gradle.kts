@@ -5,6 +5,7 @@ import dependencies.androidX
 import dependencies.coroutine
 import dependencies.debugDependencies
 import dependencies.hilt
+import dependencies.homeModule
 import dependencies.loginModule
 import dependencies.okhttp
 import dependencies.retrofit
@@ -103,6 +104,7 @@ android {
 }
 
 dependencies {
+  homeModule()
   loginModule()
   androidX()
   hilt()
