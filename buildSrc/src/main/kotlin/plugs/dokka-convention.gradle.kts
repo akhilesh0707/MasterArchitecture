@@ -1,4 +1,3 @@
-import org.jetbrains.dokka.gradle.engine.parameters.KotlinPlatform
 import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
 
 plugins {
@@ -16,26 +15,22 @@ dokka {
         outputDirectory.set(file("${rootProject.projectDir}/docs/${project.name}"))
         suppressObviousFunctions.set(false)
         suppressInheritedMembers.set(true)
-        offlineMode.set(false)
+        offlineMode.set(true) // Prevents network failures on missing external package-lists
     }
 
     dokkaSourceSets.configureEach {
-        suppress.set(false)
+        suppress.set(name != "clientGoogleDebug")
         documentedVisibilities.set(setOf(VisibilityModifier.Public))
         skipDeprecated.set(false)
         reportUndocumented.set(true)
         skipEmptyPackages.set(true)
-        displayName.set("JVM")
-        analysisPlatform.set(KotlinPlatform.JVM)
+        // Let Dokka auto-detect AndroidJVM platform instead of forcing KotlinPlatform.JVM
 
         val basicSample = file("samples/basic.kt")
         val advancedSample = file("samples/advanced.kt")
         if (basicSample.exists()) samples.from(basicSample)
         if (advancedSample.exists()) samples.from(advancedSample)
 
-        sourceRoots.from(file("src"))
-
-        // Dynamically resolves module path (e.g., app/src/main/kotlin or features/login/src/main/kotlin)
         val relativeModulePath = project.projectDir.relativeTo(rootProject.projectDir).path
         sourceLink {
             localDirectory.set(file("src/main/kotlin"))
@@ -45,14 +40,10 @@ dokka {
             remoteLineSuffix.set("#L")
         }
 
-        jdkVersion.set(8)
+        jdkVersion.set(11)
         enableKotlinStdLibDocumentationLink.set(true)
         enableJdkDocumentationLink.set(true)
         enableAndroidDocumentationLink.set(true)
-
-        externalDocumentationLinks.register("projectDocs") {
-            url.set(uri("https://github.io"))
-        }
 
         perPackageOption {
             matchingRegex.set("""kotlin($|\.).*""")
@@ -75,3 +66,6 @@ tasks.register("cDokkaHtml") {
     description = "Alias for dokkaGenerateHtml"
     dependsOn("dokkaGenerateHtml")
 }
+
+// Run dokka using this command
+// ./gradlew cDokkaHtml

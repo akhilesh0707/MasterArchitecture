@@ -36,3 +36,5 @@ google-services.json
 *.hprof
 
 /dev_credentials.properties
+/detekt
+/docs
