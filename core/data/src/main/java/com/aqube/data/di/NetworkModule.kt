@@ -5,6 +5,7 @@ import com.aqube.data.OkHttpClientProvider
 import com.aqube.data.constants.HEADER_INTERCEPTOR_TAG
 import com.aqube.data.constants.OKHTTP_LOGGING_INTERCEPTOR_TAG
 import com.aqube.data.constants.OKHTTP_TIMEOUT_SECONDS_TAG
+import com.aqube.data.factory.ServiceFactory
 import com.aqube.data.okhttp.OkHttpClientProviderInterface
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -74,4 +75,9 @@ class NetworkModule {
       .callFactory(callFactory)
       .addConverterFactory(gsonConverterFactory)
       .build()
+
+  @Provides
+  @Singleton
+  fun provideServiceFactory(retrofit: Retrofit): ServiceFactory =
+    ServiceFactory(retrofit)
 }
