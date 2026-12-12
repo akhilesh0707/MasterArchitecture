@@ -25,6 +25,8 @@ plugins {
   id(plugs.BuildPlugins.KTLINT)
   id(plugs.BuildPlugins.SPOTLESS)
   id(plugs.BuildPlugins.DETEKT)
+  id(plugs.BuildPlugins.UPDATE_DEPENDENCIES_VERSIONS)
+  id(plugs.BuildPlugins.DOKKA_REPORT)
 }
 
 kotlin {
