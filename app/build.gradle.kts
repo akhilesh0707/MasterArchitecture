@@ -4,6 +4,7 @@ import build.BuildDimensions
 import dependencies.androidX
 import dependencies.coroutine
 import dependencies.dataModule
+import dependencies.dataStoreModule
 import dependencies.debugDependencies
 import dependencies.domainModule
 import dependencies.hilt
@@ -112,6 +113,7 @@ dependencies {
   homeModule()
   loginModule()
   dataModule() // not needed for testing added here
+  dataStoreModule()
   domainModule()
   presentationModule()
   androidX()

@@ -78,6 +78,7 @@ fun DependencyHandler.dataStore() {
 fun DependencyHandler.dataModule() = moduleImplementation(project(":core:data"))
 fun DependencyHandler.domainModule() = moduleImplementation(project(":core:domain"))
 fun DependencyHandler.presentationModule() = moduleImplementation(project(":core:presentation"))
+fun DependencyHandler.dataStoreModule() = moduleImplementation(project(":core:datastore"))
 
 // Feature modules
 fun DependencyHandler.loginModule() = moduleImplementation(project(":features:login"))
