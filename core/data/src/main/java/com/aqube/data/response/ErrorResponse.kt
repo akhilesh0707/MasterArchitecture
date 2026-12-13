@@ -9,5 +9,5 @@ data class ErrorResponse(
   @SerializedName("errorMessage")
   val errorMessage: String = "",
   @SerializedName("errorFieldList")
-  val errorFieldList: List<String> = emptyList(),
+  val errorFieldList: List<String> = emptyList()
 )
