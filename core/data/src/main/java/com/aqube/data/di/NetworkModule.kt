@@ -1,7 +1,10 @@
 package com.aqube.data.di
 
+import android.content.Context
 import com.aqube.data.BuildConfig
 import com.aqube.data.OkHttpClientProvider
+import com.aqube.data.connectivity.NetworkMonitorImp
+import com.aqube.data.connectivity.NetworkMonitorInterface
 import com.aqube.data.constants.HEADER_INTERCEPTOR_TAG
 import com.aqube.data.constants.OKHTTP_LOGGING_INTERCEPTOR_TAG
 import com.aqube.data.constants.OKHTTP_TIMEOUT_SECONDS_TAG
@@ -36,6 +39,11 @@ class NetworkModule {
   @Singleton
   fun provideGsonConverterFactory(gson: Gson): GsonConverterFactory =
     GsonConverterFactory.create(gson)
+
+  @Provides
+  @Singleton
+  fun provideNetworkMonitor(context: Context): NetworkMonitorInterface =
+    NetworkMonitorImp(context)
 
   @Provides
   @Singleton

@@ -4,7 +4,7 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
 @Keep
-data class LoginResponse(
+data class UserResponse(
   @SerializedName("id")
   val id: String = "",
   @SerializedName("fullName")
