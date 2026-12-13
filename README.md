@@ -74,3 +74,23 @@ Every build enforces consistent style and static analysis automatically:
 **Akhilesh Patil** — Principal Android Engineer & Mobile Architect  
 [![GitHub](https://shields.io)](https://github.com)
 [![LinkedIn](https://shields.io)](https://linkedin.com)
+
+
+
+
+# MasterArchitecture — Future Improvements & TODO
+
+## 1. Networking & Connectivity (`:core` / `:data`)
+- [ ] **Reactive Connectivity Flow:** Add a `Flow<Boolean>` (`callbackFlow` + `ConnectivityManager.NetworkCallback`) in `NetworkMonitorImp` to observe real-time online/offline states in Compose UI.
+- [ ] **Validated Internet Check:** Check `NET_CAPABILITY_INTERNET`, `NET_CAPABILITY_VALIDATED`, and `TRANSPORT_VPN` in `NetworkMonitorImp` to avoid false positives on captive portals.
+- [ ] **Release SSL Pinning:** Keep trust-all `X509TrustManager` strictly in `src/debug/` and use OkHttp `CertificatePinner` (with primary + backup pins) in `src/release/`.
+- [ ] **Hilt Wildcard Safety:** Add `@JvmSuppressWildcards` on `() -> String` and `() -> Locale` in `ConfigModule` / `InterceptorsModule` if Dagger/Hilt reports wildcard binding mismatches.
+- [ ] **JSON Serialization Upgrade (Optional):** Migrate from Gson (`@Keep` + `@SerializedName`) to `kotlinx.serialization` (`@Serializable`) for reflection-free parsing and stricter null-safety.
+
+## 2. Result & Error Handling (`OutCome<T>`)
+- [ ] **Covariant Sealed Interface:** Refactor `OutCome<T>` to `sealed interface Outcome<out T>` with `data class Success<out T>`, `data class Error`, and `data object Empty` for value equality in unit tests.
+- [ ] **Decouple `UseCase`:** Move `accept(useCase)` out of `Outcome` into a `suspend fun <T> Outcome<T>.accept(useCase: UseCase<T>)` extension function and add `.map { ... }` / `.onSuccess { ... }` helpers.
+
+## 3. Build Logic & Static Analysis (`buildSrc`)
+- [ ] **Single Formatting Pipeline:** Keep **Spotless** (`ktlint` + `Prettier`) for formatting and **Detekt** strictly for static analysis (remove standalone `ktlint` plugin and `detekt-formatting`).
+- [ ] **Detekt Baseline Hygiene:** Keep `detektBaseline` decoupled from automatic `detekt` runs so new issues are caught rather than auto-baselined.
