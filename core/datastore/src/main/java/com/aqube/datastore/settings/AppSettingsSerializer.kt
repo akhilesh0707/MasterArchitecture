@@ -1,28 +1,24 @@
 package com.aqube.datastore.settings
 
+import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.Serializer
-import kotlinx.serialization.SerializationException
-import kotlinx.serialization.builtins.serializer
-import kotlinx.serialization.json.Json
 import java.io.InputStream
 import java.io.OutputStream
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 
+object AppSettingsSerializer : Serializer<AppSettings> {
+  override val defaultValue: AppSettings = AppSettings()
 
-class AppSettingsSerializer : Serializer<AppSettings> {
-  override val defaultValue: AppSettings
-    get() = AppSettings()
-
-  override suspend fun readFrom(input: InputStream): AppSettings {
-    return try {
+  override suspend fun readFrom(input: InputStream): AppSettings =
+    try {
       Json.decodeFromString(
         deserializer = AppSettings.serializer(),
         string = input.readBytes().decodeToString()
       )
     } catch (exception: SerializationException) {
-      exception.printStackTrace()
-      defaultValue
+      throw CorruptionException("Unable to deserialize app settings", exception)
     }
-  }
 
   override suspend fun writeTo(t: AppSettings, output: OutputStream) {
     output.write(
