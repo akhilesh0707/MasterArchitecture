@@ -54,6 +54,7 @@ fun DependencyHandler.okhttp() {
 fun DependencyHandler.hilt() {
   implementation(Dependencies.HILT_ANDROID)
   ksp(Dependencies.HILT_COMPILER)
+  ksp(Dependencies.KOTLIN_METADATA_JVM)
   ksp(Dependencies.ANDROIDX_HILT_COMPILER)
 }
 

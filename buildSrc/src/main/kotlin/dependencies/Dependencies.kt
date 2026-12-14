@@ -18,6 +18,7 @@ object Dependencies {
   // Hilt
   const val HILT_ANDROID = "com.google.dagger:hilt-android:${DependenciesVersion.HILT}"
   const val HILT_COMPILER = "com.google.dagger:hilt-compiler:${DependenciesVersion.HILT}"
+  const val KOTLIN_METADATA_JVM = "org.jetbrains.kotlin:kotlin-metadata-jvm:${DependenciesVersion.KOTLIN}"
   const val ANDROIDX_HILT_COMPILER = "androidx.hilt:hilt-compiler:${DependenciesVersion.HILT_COMPOSE}"
 
   // Hilt Compose
