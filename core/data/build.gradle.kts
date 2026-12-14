@@ -1,3 +1,4 @@
+import dependencies.dataStoreModule
 import dependencies.debugDependencies
 import dependencies.hilt
 import dependencies.okhttp
@@ -15,6 +16,7 @@ android {
 }
 
 dependencies {
+  dataStoreModule()
   hilt()
   okhttp()
   retrofit()

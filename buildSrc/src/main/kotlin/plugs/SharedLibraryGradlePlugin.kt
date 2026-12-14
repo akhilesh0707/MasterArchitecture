@@ -30,6 +30,7 @@ class SharedLibraryGradlePlugin : Plugin<Project> {
         pluginManager.apply(BuildPlugins.DETEKT)
         pluginManager.apply(BuildPlugins.UPDATE_DEPENDENCIES_VERSIONS)
         pluginManager.apply(BuildPlugins.DOKKA_REPORT)
+        pluginManager.apply(BuildPlugins.KOTLIN_SERIALIZATION)
     }
 
     private fun Project.addAndroidConfiguration() {

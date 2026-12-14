@@ -4,73 +4,81 @@ import org.gradle.api.artifacts.dsl.DependencyHandler
 import test.TestDependencies
 
 fun DependencyHandler.androidX() {
-    platformImplementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
-    implementation(Dependencies.ANDROIDX_CORE_KTX)
-    implementation(Dependencies.ANDROIDX_LIFECYCLE_RUNTIME_KTX)
-    implementation(Dependencies.ANDROIDX_ACTIVITY_COMPOSE)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI_GRAPHICS)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
-    implementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING_PREVIEW)
-    implementation(Dependencies.ANDROIDX_COMPOSE_MATERIAL3)
+  platformImplementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
+  implementation(Dependencies.ANDROIDX_CORE_KTX)
+  implementation(Dependencies.ANDROIDX_LIFECYCLE_RUNTIME_KTX)
+  implementation(Dependencies.ANDROIDX_ACTIVITY_COMPOSE)
+  implementation(Dependencies.ANDROIDX_COMPOSE_UI)
+  implementation(Dependencies.ANDROIDX_COMPOSE_UI_GRAPHICS)
+  implementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
+  implementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING_PREVIEW)
+  implementation(Dependencies.ANDROIDX_COMPOSE_MATERIAL3)
 }
 
 
 fun DependencyHandler.testDependencies() {
-    testImplementation(TestDependencies.JUNIT)
+  testImplementation(TestDependencies.JUNIT)
 }
 
 fun DependencyHandler.testImpDependencies() {
-    androidTestPlatformImplementation(platform(TestDependencies.ANDROIDX_COMPOSE_BOM))
-    androidTestImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_JUNIT4)
-    androidTestImplementation(TestDependencies.ANDROIDX_ESPRESSO_CORE)
-    androidTestImplementation(TestDependencies.ANDROIDX_JUNIT)
-    androidTestImplementation(TestDependencies.COROUTINES_TEST)
+  androidTestPlatformImplementation(platform(TestDependencies.ANDROIDX_COMPOSE_BOM))
+  androidTestImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_JUNIT4)
+  androidTestImplementation(TestDependencies.ANDROIDX_ESPRESSO_CORE)
+  androidTestImplementation(TestDependencies.ANDROIDX_JUNIT)
+  androidTestImplementation(TestDependencies.COROUTINES_TEST)
 }
 
 fun DependencyHandler.debugDependencies() {
-    platformImplementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
-    debugImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_MANIFEST)
-    debugImplementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
+  platformImplementation(platform(Dependencies.ANDROIDX_COMPOSE_BOM))
+  debugImplementation(TestDependencies.ANDROIDX_COMPOSE_UI_TEST_MANIFEST)
+  debugImplementation(Dependencies.ANDROIDX_COMPOSE_UI_TOOLING)
 }
 
 fun DependencyHandler.coroutine() {
-    implementation(Dependencies.COROUTINES_ANDROID)
-    implementation(Dependencies.COROUTINES_CORE)
-    implementation(Dependencies.COROUTINES_PLAY_SERVICES)
-    implementation(Dependencies.COROUTINE_LIFECYCLE_VIEWMODEL)
+  implementation(Dependencies.COROUTINES_ANDROID)
+  implementation(Dependencies.COROUTINES_CORE)
+  implementation(Dependencies.COROUTINES_PLAY_SERVICES)
+  implementation(Dependencies.COROUTINE_LIFECYCLE_VIEWMODEL)
 }
 
 fun DependencyHandler.retrofit() {
-    implementation(Dependencies.RETROFIT)
-    implementation(Dependencies.RETROFIT_GSON_CONVERTOR)
+  implementation(Dependencies.RETROFIT)
+  implementation(Dependencies.RETROFIT_GSON_CONVERTOR)
 }
 
 fun DependencyHandler.okhttp() {
-    implementation(Dependencies.OKHTTTP)
-    implementation(Dependencies.OKHTTTP_LOGGING_INTERCEPTOR)
+  implementation(Dependencies.OKHTTTP)
+  implementation(Dependencies.OKHTTTP_LOGGING_INTERCEPTOR)
 }
 
 fun DependencyHandler.hilt() {
-    implementation(Dependencies.HILT_ANDROID)
-    ksp(Dependencies.HILT_COMPILER)
-    ksp(Dependencies.ANDROIDX_HILT_COMPILER)
+  implementation(Dependencies.HILT_ANDROID)
+  ksp(Dependencies.HILT_COMPILER)
+  ksp(Dependencies.ANDROIDX_HILT_COMPILER)
 }
 
 fun DependencyHandler.hiltCompose() {
-    implementation(Dependencies.HILT_NAVIGATION_COMPOSE)
+  implementation(Dependencies.HILT_NAVIGATION_COMPOSE)
 }
 
 fun DependencyHandler.room() {
-    implementation(Dependencies.ROOM_KTX)
-    implementation(Dependencies.ROOM_RUNTIME)
-    ksp(Dependencies.ROOM_COMPILER)
+  implementation(Dependencies.ROOM_KTX)
+  implementation(Dependencies.ROOM_RUNTIME)
+  ksp(Dependencies.ROOM_COMPILER)
+}
+
+fun DependencyHandler.dataStore() {
+  implementation(Dependencies.DATASTORE_PREFERENCES)
+  implementation(Dependencies.DATASTORE_TINK)
+  implementation(Dependencies.KOTLINX_COLLECTIONS_IMMUTABLE)
+  implementation(Dependencies.KOTLINX_SERIALIZATION_JSON)
 }
 
 // Core modules
 fun DependencyHandler.dataModule() = moduleImplementation(project(":core:data"))
 fun DependencyHandler.domainModule() = moduleImplementation(project(":core:domain"))
 fun DependencyHandler.presentationModule() = moduleImplementation(project(":core:presentation"))
+fun DependencyHandler.dataStoreModule() = moduleImplementation(project(":core:datastore"))
 
 // Feature modules
 fun DependencyHandler.loginModule() = moduleImplementation(project(":features:login"))

@@ -4,6 +4,8 @@ import build.BuildDimensions
 import dependencies.androidX
 import dependencies.coroutine
 import dependencies.dataModule
+import dependencies.dataStore
+import dependencies.dataStoreModule
 import dependencies.debugDependencies
 import dependencies.domainModule
 import dependencies.hilt
@@ -109,11 +111,14 @@ android {
 }
 
 dependencies {
+  // Modules
   homeModule()
   loginModule()
   dataModule() // not needed for testing added here
+  dataStoreModule()
   domainModule()
   presentationModule()
+  // Dependencies
   androidX()
   hilt()
   hiltCompose()
@@ -121,6 +126,8 @@ dependencies {
   coroutine()
   retrofit()
   okhttp()
+  dataStore()
+  // Testing
   testDependencies()
   testImpDependencies()
   debugDependencies()
