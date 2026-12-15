@@ -88,8 +88,7 @@ fun SettingsScreen(modifier: Modifier = Modifier, appSettingsDataSource: AppSett
       onDismissRequest = { languageMenuExpanded = false }
     ) {
       Language.entries.forEach { language ->
-        DropdownMenuItem(
-          text = { Text(text = language.displayName) },
+        DropdownMenuItem(text = { Text(text = language.displayName) },
           onClick = {
             languageMenuExpanded = false
             scope.launch {
