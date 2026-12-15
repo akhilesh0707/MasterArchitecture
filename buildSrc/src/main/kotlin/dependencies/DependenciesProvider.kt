@@ -75,11 +75,18 @@ fun DependencyHandler.dataStore() {
   implementation(Dependencies.KOTLINX_SERIALIZATION_JSON)
 }
 
+fun DependencyHandler.protobuf() {
+  implementation(Dependencies.PROTOBUF_JAVA_LITE)
+  implementation(Dependencies.PROTOBUF_KOTLIN_LITE)
+}
+
+
 // Core modules
 fun DependencyHandler.dataModule() = moduleImplementation(project(":core:data"))
 fun DependencyHandler.domainModule() = moduleImplementation(project(":core:domain"))
 fun DependencyHandler.presentationModule() = moduleImplementation(project(":core:presentation"))
 fun DependencyHandler.dataStoreModule() = moduleImplementation(project(":core:datastore"))
+fun DependencyHandler.protoDataStoreModule() = moduleImplementation(project(":core:protodatasource"))
 
 // Feature modules
 fun DependencyHandler.loginModule() = moduleImplementation(project(":features:login"))

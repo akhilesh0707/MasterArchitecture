@@ -57,5 +57,8 @@ object Dependencies {
   const val KOTLINX_SERIALIZATION_JSON =
     "org.jetbrains.kotlinx:kotlinx-serialization-json:${DependenciesVersion.KOTLINX_SERIALIZATION_JSON}"
 
+  const val PROTOBUF_JAVA_LITE = "com.google.protobuf:protobuf-javalite:${DependenciesVersion.PROTOBUF_LITE}"
+  const val PROTOBUF_KOTLIN_LITE = "com.google.protobuf:protobuf-kotlin-lite:${DependenciesVersion.PROTOBUF_LITE}"
+  const val PROTOC = "com.google.protobuf:protoc:${DependenciesVersion.PROTOBUF_LITE}"
 
 }

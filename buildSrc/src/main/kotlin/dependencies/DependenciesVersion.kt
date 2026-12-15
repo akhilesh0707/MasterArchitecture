@@ -22,4 +22,8 @@ object DependenciesVersion {
   const val DATASTORE = "1.3.0"
   const val KOTLINX_COLLECTIONS_IMMUTABLE = "0.5.2"
   const val KOTLINX_SERIALIZATION_JSON = "1.13.0"
+
+  const val PROTOBUF_PLUGIN = "0.10.1"
+  const val PROTOBUF_LITE = "4.36.2"
+
 }
