@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option java_package = "com.aqube.proto";
+option java_multiple_files = true;
+
+message Session{
+    string accessToken = 1;
+    string refreshToken = 2;
+    string userid = 3;
+}
+
+message preferences{
+    string language = 1;
+    bool isAppLockEnable = 2;
+    int32 notificationCount = 3;
+    int64 moneyBalance = 4;
+}
