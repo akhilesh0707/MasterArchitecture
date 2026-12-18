@@ -1,8 +1,10 @@
 import dependencies.Dependencies.PROTOC
+import dependencies.dataStore
 import dependencies.dataStoreModule
 import dependencies.debugDependencies
 import dependencies.hilt
 import dependencies.okhttp
+import dependencies.protobuf
 import dependencies.retrofit
 import dependencies.testDependencies
 import dependencies.testImpDependencies
@@ -22,12 +24,10 @@ android {
     }
     generateProtoTasks {
       all().forEach { task ->
-        task.plugins {
+        task.builtins {
           create("kotlin").apply {
             option("lite")
           }
-        }
-        task.plugins {
           create("java").apply {
             option("lite")
           }
@@ -41,6 +41,8 @@ dependencies {
   dataStoreModule()
   hilt()
   okhttp()
+  protobuf()
+  dataStore()
   retrofit()
   testDependencies()
   testImpDependencies()
