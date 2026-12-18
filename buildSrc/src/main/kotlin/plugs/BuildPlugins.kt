@@ -16,4 +16,5 @@ object BuildPlugins {
     const val UPDATE_DEPENDENCIES_VERSIONS = "update-dependencies"
     const val DOKKA_REPORT = "dokka-convention"
     const val KOTLIN_SERIALIZATION = "org.jetbrains.kotlin.plugin.serialization"
+    const val GOOGLE_PROTO = "com.google.protobuf"
 }

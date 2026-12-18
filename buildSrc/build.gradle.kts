@@ -29,4 +29,4 @@ dependencies {
   implementation("io.github.ben-manes.versions:io.github.ben-manes.versions.gradle.plugin:0.67.0") // App lib version update
   implementation("org.jetbrains.dokka:dokka-gradle-plugin:2.3.1")  // Dokka reporting
   implementation("org.jetbrains.kotlin:kotlin-serialization:2.5.0")
-}
+  implementation("com.google.protobuf:protobuf-gradle-plugin:0.10.1")}
