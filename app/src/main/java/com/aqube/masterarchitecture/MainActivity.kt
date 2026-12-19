@@ -17,6 +17,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +31,8 @@ import com.aqube.datastore.settings.AppSettings
 import com.aqube.datastore.settings.Language
 import com.aqube.datastore.source.AppSettingsDataSource
 import com.aqube.masterarchitecture.ui.theme.MasterArchitectureTheme
+import com.aqube.protodatasource.manager.preferences.PreferencesDataStore
+import com.aqube.protodatasource.manager.session.SessionDataStore
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
@@ -38,6 +41,12 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
   @Inject
   lateinit var appSettingsDataSource: AppSettingsDataSource
+
+  @Inject
+  lateinit var sessionDataStore: SessionDataStore
+
+  @Inject
+  lateinit var preferencesDataStore: PreferencesDataStore
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -52,7 +61,9 @@ class MainActivity : ComponentActivity() {
           ) {
             SettingsScreen(
               modifier = Modifier.fillMaxWidth(),
-              appSettingsDataSource = appSettingsDataSource
+              appSettingsDataSource = appSettingsDataSource,
+              sessionDataStore = sessionDataStore,
+              preferencesDataStore = preferencesDataStore
             )
             HorizontalDivider(modifier = Modifier.padding(top = 16.dp, bottom = 16.dp))
 
@@ -63,21 +74,43 @@ class MainActivity : ComponentActivity() {
     }
   }
 
-  fun mainActionName() {
-  }
 }
 
 @Composable
-fun SettingsScreen(modifier: Modifier = Modifier, appSettingsDataSource: AppSettingsDataSource) {
+fun SettingsScreen(
+  modifier: Modifier = Modifier,
+  appSettingsDataSource: AppSettingsDataSource,
+  sessionDataStore: SessionDataStore,
+  preferencesDataStore: PreferencesDataStore
+) {
   val scope = rememberCoroutineScope()
   val appSettings by appSettingsDataSource.appSettingsFlow.collectAsState(initial = AppSettings())
   var languageMenuExpanded by remember { mutableStateOf(false) }
+  val accessTokenFlow = sessionDataStore.getAccessTokenFlow().collectAsState(initial = "")
+  var accessTokenValue by remember { mutableStateOf("") }
 
   Column(
     modifier = modifier
       .padding(16.dp)
       .fillMaxWidth()
   ) {
+    Text(text = "Access token flow: ${accessTokenFlow.value}")
+    Spacer(modifier = Modifier.height(8.dp))
+    LaunchedEffect(Unit) {
+      scope.launch {
+        accessTokenValue = sessionDataStore.getAccessToken()
+      }
+    }
+    Text(text = "Access token value: $accessTokenValue")
+    Spacer(modifier = Modifier.height(8.dp))
+
+    Button(onClick = {
+      scope.launch { sessionDataStore.setAccessToken("${System.currentTimeMillis()}") }
+    }) {
+      Text(text = "Set Access Token")
+    }
+
+    HorizontalDivider(modifier = modifier.padding(top = 16.dp, bottom = 16.dp))
     Text(text = "App language")
     Spacer(modifier = Modifier.height(8.dp))
     Button(onClick = { languageMenuExpanded = true }) {
