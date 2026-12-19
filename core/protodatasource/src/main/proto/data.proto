@@ -9,7 +9,7 @@ message Session{
     string userid = 3;
 }
 
-message preferences{
+message Preferences{
     string language = 1;
     bool isAppLockEnable = 2;
     int32 notificationCount = 3;
