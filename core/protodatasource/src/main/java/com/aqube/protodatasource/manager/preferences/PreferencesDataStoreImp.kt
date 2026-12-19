@@ -1,4 +1,4 @@
-package com.aqube.protodatasource.manager
+package com.aqube.protodatasource.manager.preferences
 
 import androidx.datastore.core.DataStore
 import com.aqube.proto.Preferences
@@ -31,30 +31,32 @@ class PreferencesDataStoreImp(private val preferencesDataStore: DataStore<Prefer
     }
   }
 
-  override suspend fun getLanguage(): String = preferencesDataStore.data.first().language
+  override suspend fun getLanguage(): String =
+    preferencesDataStore.data.first().language
 
-
-  override fun getLanguageFlow(): Flow<String> {
-    return preferencesDataStore.data.map { preferences ->
+  override fun getLanguageFlow(): Flow<String> =
+    preferencesDataStore.data.map { preferences ->
       preferences.language
     }
-  }
 
-  override suspend fun isAppLockEnabled(): Boolean = preferencesDataStore.data.first().isAppLockEnabled
+  override suspend fun isAppLockEnabled(): Boolean =
+    preferencesDataStore.data.first().isAppLockEnabled
 
   override fun isAppLockEnabledFlow(): Flow<Boolean> =
     preferencesDataStore.data.map { preferences ->
       preferences.isAppLockEnabled
     }
 
-  override suspend fun getNotificationCount(): Int = preferencesDataStore.data.first().notificationCount
+  override suspend fun getNotificationCount(): Int =
+    preferencesDataStore.data.first().notificationCount
 
   override fun getNotificationCountFlow(): Flow<Int> =
     preferencesDataStore.data.map { preferences ->
       preferences.notificationCount
     }
 
-  override suspend fun getMoneyBalance(): Long = preferencesDataStore.data.first().moneyBalance
+  override suspend fun getMoneyBalance(): Long =
+    preferencesDataStore.data.first().moneyBalance
 
   override fun getMoneyBalanceFlow(): Flow<Long> =
     preferencesDataStore.data.map { preferences ->

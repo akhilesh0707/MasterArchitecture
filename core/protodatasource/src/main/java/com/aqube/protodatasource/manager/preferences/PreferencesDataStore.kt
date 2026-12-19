@@ -1,4 +1,4 @@
-package com.aqube.protodatasource.manager
+package com.aqube.protodatasource.manager.preferences
 
 import kotlinx.coroutines.flow.Flow
 
