@@ -23,6 +23,9 @@ fun DependencyHandler.debugImplementation(dependency: String) {
     add("debugImplementation", dependency)
 }
 
+fun DependencyHandler.releaseImplementation(dependency: String) {
+  add("releaseImplementation", dependency)
+}
 fun DependencyHandler.platformImplementation(dependency: Dependency) {
     add("implementation", dependency)
 }

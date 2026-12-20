@@ -80,6 +80,11 @@ fun DependencyHandler.protobuf() {
   implementation(Dependencies.PROTOBUF_KOTLIN_LITE)
 }
 
+fun DependencyHandler.chucker(){
+  debugImplementation(Dependencies.CHUCKER_LIBRARY)
+  releaseImplementation(Dependencies.CHUCKER_NO_OP)
+}
+
 
 // Core modules
 fun DependencyHandler.dataModule() = moduleImplementation(project(":core:data"))
