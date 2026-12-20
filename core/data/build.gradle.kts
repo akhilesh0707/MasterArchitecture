@@ -2,6 +2,7 @@ import dependencies.dataStoreModule
 import dependencies.debugDependencies
 import dependencies.hilt
 import dependencies.okhttp
+import dependencies.protoDataStoreModule
 import dependencies.retrofit
 import dependencies.testDependencies
 import dependencies.testImpDependencies
@@ -17,6 +18,7 @@ android {
 
 dependencies {
   dataStoreModule()
+  protoDataStoreModule()
   hilt()
   okhttp()
   retrofit()

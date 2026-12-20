@@ -14,6 +14,7 @@ import dependencies.homeModule
 import dependencies.loginModule
 import dependencies.okhttp
 import dependencies.presentationModule
+import dependencies.protoDataStoreModule
 import dependencies.retrofit
 import dependencies.room
 import dependencies.testDependencies
@@ -116,6 +117,7 @@ dependencies {
   loginModule()
   dataModule() // not needed for testing added here
   dataStoreModule()
+  protoDataStoreModule()
   domainModule()
   presentationModule()
   // Dependencies
