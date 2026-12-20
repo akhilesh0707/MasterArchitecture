@@ -1,7 +1,9 @@
 package com.aqube.data.di
 
+import android.content.Context
 import com.aqube.data.BuildConfig
 import com.aqube.data.constants.ACCESS_TOKEN_TAG
+import com.aqube.data.constants.CHUCKER_INTERCEPTOR_TAG
 import com.aqube.data.constants.CLIENT_ID_TAG
 import com.aqube.data.constants.HEADER_INTERCEPTOR_TAG
 import com.aqube.data.constants.LANGUAGE_TAG
@@ -9,9 +11,13 @@ import com.aqube.data.constants.OKHTTP_LOGGING_INTERCEPTOR_TAG
 import com.aqube.data.interceptors.AUTHORIZATION_HEADER
 import com.aqube.data.interceptors.CLIENT_ID_HEADER
 import com.aqube.data.interceptors.HeaderInterceptor
+import com.chuckerteam.chucker.api.ChuckerCollector
+import com.chuckerteam.chucker.api.ChuckerInterceptor
+import com.chuckerteam.chucker.api.RetentionManager
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import java.util.Locale
 import javax.inject.Named
@@ -54,5 +60,23 @@ class InterceptorsModule {
       interceptor.redactHeader(AUTHORIZATION_HEADER)
     }
     return interceptor
+  }
+
+  @Provides
+  @Singleton
+  @Named(CHUCKER_INTERCEPTOR_TAG)
+  fun provideChuckerInterceptor(@ApplicationContext context: Context): Interceptor {
+    val chuckerCollector = ChuckerCollector(
+      context = context,
+      showNotification = true,
+      retentionPeriod = RetentionManager.Period.ONE_HOUR
+    )
+
+    return ChuckerInterceptor.Builder(context)
+      .collector(chuckerCollector)
+      .maxContentLength(250_000L)
+      .redactHeaders(AUTHORIZATION_HEADER)
+      .alwaysReadResponseBody(true)
+      .build()
   }
 }
