@@ -10,11 +10,11 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import kotlinx.coroutines.runBlocking
 import java.util.Locale
 import java.util.UUID
 import javax.inject.Named
 import javax.inject.Singleton
+import kotlinx.coroutines.runBlocking
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -52,7 +52,6 @@ class ConfigModule {
   @Provides
   @Singleton
   @Named(CLIENT_ID_TAG)
-  fun provideClientId(): String {
-    return UUID.randomUUID().toString()
-  }
+  fun provideClientId(): String =
+    UUID.randomUUID().toString()
 }
