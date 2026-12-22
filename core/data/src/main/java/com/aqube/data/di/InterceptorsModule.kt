@@ -2,14 +2,17 @@ package com.aqube.data.di
 
 import android.content.Context
 import com.aqube.data.BuildConfig
+import com.aqube.data.connectivity.NetworkMonitorInterface
 import com.aqube.data.constants.ACCESS_TOKEN_TAG
 import com.aqube.data.constants.CHUCKER_INTERCEPTOR_TAG
 import com.aqube.data.constants.CLIENT_ID_TAG
+import com.aqube.data.constants.CONNECTIVITY_INTERCEPTOR_TAG
 import com.aqube.data.constants.HEADER_INTERCEPTOR_TAG
 import com.aqube.data.constants.LANGUAGE_TAG
 import com.aqube.data.constants.OKHTTP_LOGGING_INTERCEPTOR_TAG
 import com.aqube.data.interceptors.AUTHORIZATION_HEADER
 import com.aqube.data.interceptors.CLIENT_ID_HEADER
+import com.aqube.data.interceptors.ConnectivityInterceptor
 import com.aqube.data.interceptors.HeaderInterceptor
 import com.chuckerteam.chucker.api.ChuckerCollector
 import com.chuckerteam.chucker.api.ChuckerInterceptor
@@ -28,6 +31,12 @@ import okhttp3.logging.HttpLoggingInterceptor
 @Module
 @InstallIn(SingletonComponent::class)
 class InterceptorsModule {
+
+  @Provides
+  @Singleton
+  @Named(CONNECTIVITY_INTERCEPTOR_TAG)
+  fun provideConnectivityInterceptor(networkMonitor: NetworkMonitorInterface): Interceptor =
+    ConnectivityInterceptor(networkMonitor)
 
   @Provides
   @Singleton

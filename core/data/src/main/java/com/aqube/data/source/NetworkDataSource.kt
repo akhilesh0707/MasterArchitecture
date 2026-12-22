@@ -1,10 +1,10 @@
 package com.aqube.data.source
 
-import com.aqube.data.connectivity.NetworkMonitorInterface
 import com.aqube.data.constants.LOCATION_HEADERS
 import com.aqube.data.error.getDefaultErrorResponse
 import com.aqube.data.error.getErrorResponse
 import com.aqube.data.error.toDomain
+import com.aqube.data.interceptors.NoConnectivityException
 import com.aqube.data.response.ErrorResponse
 import com.aqube.data.result.OutCome
 import com.aqube.data.source.DataSource.Companion.NO_INTERNET
@@ -26,7 +26,6 @@ import retrofit2.Response
 class NetworkDataSource<SERVICE>(
   private val service: SERVICE,
   private val gson: Gson,
-  private val networkMonitorInterface: NetworkMonitorInterface,
   private val userIdProvider: () -> String
 ) : DataSource {
 
@@ -38,12 +37,8 @@ class NetworkDataSource<SERVICE>(
     onError: suspend (ErrorResponse, Int) -> OutCome<T> = { errorResponse, code ->
       OutCome.error(errorResponse.toDomain(code = code))
     }
-  ): OutCome<T> {
-    if (!networkMonitorInterface.hasConnectivity()) {
-      return onError(getDefaultErrorResponse(), NO_INTERNET)
-    }
-
-    return try {
+  ): OutCome<T> =
+    try {
       val response = service.request(userIdProvider())
       val responseCode = response.code()
 
@@ -75,12 +70,21 @@ class NetworkDataSource<SERVICE>(
       throw exception
     } catch (exception: Exception) {
       val errorCode = when (exception) {
+        is NoConnectivityException, is UnknownHostException -> NO_INTERNET
         is SocketTimeoutException -> TIMEOUT
-        is UnknownHostException -> NO_INTERNET
         is SSLPeerUnverifiedException, is SSLHandshakeException -> SSL_PINNING
         else -> UNKNOWN
       }
-      onError(getDefaultErrorResponse(), errorCode)
+      val errorResponse =
+        if (errorCode == NO_INTERNET) {
+          ErrorResponse(errorMessage = NO_INTERNET_MESSAGE)
+        } else {
+          getDefaultErrorResponse()
+        }
+      onError(errorResponse, errorCode)
     }
+
+  private companion object {
+    const val NO_INTERNET_MESSAGE = "No internet connection. Please check your connection."
   }
 }

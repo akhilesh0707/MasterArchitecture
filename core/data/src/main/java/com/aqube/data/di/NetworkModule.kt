@@ -6,6 +6,7 @@ import com.aqube.data.OkHttpClientProvider
 import com.aqube.data.connectivity.NetworkMonitorImp
 import com.aqube.data.connectivity.NetworkMonitorInterface
 import com.aqube.data.constants.CHUCKER_INTERCEPTOR_TAG
+import com.aqube.data.constants.CONNECTIVITY_INTERCEPTOR_TAG
 import com.aqube.data.constants.HEADER_INTERCEPTOR_TAG
 import com.aqube.data.constants.OKHTTP_LOGGING_INTERCEPTOR_TAG
 import com.aqube.data.constants.OKHTTP_TIMEOUT_SECONDS_TAG
@@ -56,6 +57,7 @@ class NetworkModule {
   @Provides
   @Singleton
   fun provideOkHttpClient(
+    @Named(CONNECTIVITY_INTERCEPTOR_TAG) connectivityInterceptor: Interceptor,
     @Named(OKHTTP_LOGGING_INTERCEPTOR_TAG) okHttpLoggingInterceptor: Interceptor,
     @Named(HEADER_INTERCEPTOR_TAG) headerInterceptor: Interceptor,
     sessionAuthenticator: SessionAuthenticator,
@@ -63,6 +65,7 @@ class NetworkModule {
     okHttpClientProvider: OkHttpClientProviderInterface
   ): OkHttpClient =
     okHttpClientProvider.getOkHttpClient(BuildConfig.PIN_CERTIFICATE)
+      .addInterceptor(connectivityInterceptor)
       .addInterceptor(headerInterceptor)
       .addInterceptor(okHttpLoggingInterceptor)
       .addInterceptor(chuckerInterceptor)
