@@ -6,12 +6,12 @@ import com.aqube.data.error.getErrorResponse
 import com.aqube.data.interceptors.NoConnectivityException
 import com.aqube.data.mapper.toDomain
 import com.aqube.data.response.ErrorResponse
-import com.aqube.data.result.OutCome
 import com.aqube.data.source.DataSource.Companion.NO_INTERNET
 import com.aqube.data.source.DataSource.Companion.SEE_OTHERS
 import com.aqube.data.source.DataSource.Companion.SSL_PINNING
 import com.aqube.data.source.DataSource.Companion.TIMEOUT
 import com.aqube.data.source.DataSource.Companion.UNKNOWN
+import com.aqube.domain.result.OutCome
 import com.google.gson.Gson
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException

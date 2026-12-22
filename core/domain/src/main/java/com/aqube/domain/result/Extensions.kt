@@ -1,4 +1,4 @@
-package com.aqube.data.result
+package com.aqube.domain.result
 
 import com.aqube.domain.model.ErrorMessage
 import kotlinx.coroutines.currentCoroutineContext
