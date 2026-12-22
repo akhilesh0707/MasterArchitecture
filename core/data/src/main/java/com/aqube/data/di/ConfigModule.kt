@@ -2,6 +2,7 @@ package com.aqube.data.di
 
 import com.aqube.data.constants.ACCESS_TOKEN_TAG
 import com.aqube.data.constants.CLIENT_ID_TAG
+import com.aqube.data.constants.DISPATCHER_IO_TAG
 import com.aqube.data.constants.LANGUAGE_TAG
 import com.aqube.data.constants.USER_ID_TAG
 import com.aqube.protodatasource.manager.preferences.PreferencesDataStore
@@ -14,6 +15,7 @@ import java.util.Locale
 import java.util.UUID
 import javax.inject.Named
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.runBlocking
 
 @Module
@@ -44,10 +46,11 @@ class ConfigModule {
   @Provides
   @Singleton
   @Named(ACCESS_TOKEN_TAG)
-  fun provideAccessToken(sessionDataStore: SessionDataStore): () -> String {
-    val accessToken = runBlocking { sessionDataStore.getAccessToken() }
-    return { accessToken }
-  }
+  fun provideAccessToken(
+    sessionDataStore: SessionDataStore,
+    @Named(DISPATCHER_IO_TAG) ioDispatcher: CoroutineDispatcher
+  ): () -> String =
+    { runBlocking(ioDispatcher) { sessionDataStore.getAccessToken() } }
 
   @Provides
   @Singleton

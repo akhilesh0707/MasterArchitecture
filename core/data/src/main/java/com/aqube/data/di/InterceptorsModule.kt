@@ -53,12 +53,8 @@ class InterceptorsModule {
     } else {
       HttpLoggingInterceptor.Level.NONE
     }
-    // Remove header from log it build is not debug for sensitive data
-    // Redact any header which contain sensitive data.
-    if (!BuildConfig.DEBUG) {
-      interceptor.redactHeader(CLIENT_ID_HEADER)
-      interceptor.redactHeader(AUTHORIZATION_HEADER)
-    }
+    interceptor.redactHeader(CLIENT_ID_HEADER)
+    interceptor.redactHeader(AUTHORIZATION_HEADER)
     return interceptor
   }
 
