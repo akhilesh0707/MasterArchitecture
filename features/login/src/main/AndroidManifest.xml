@@ -1,2 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:exported="false"
+            android:name=".presentation.view.LoginActivity"
+            android:windowSoftInputMode="adjustResize"
+        />
+    </application>
+</manifest>

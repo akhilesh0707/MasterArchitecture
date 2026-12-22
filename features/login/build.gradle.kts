@@ -1,3 +1,5 @@
+import dependencies.androidCompose
+import dependencies.androidUi
 import dependencies.androidX
 import dependencies.coroutine
 import dependencies.dataModule
@@ -22,6 +24,8 @@ dependencies {
   dataModule()
   domainModule()
   androidX()
+  androidUi()
+  androidCompose()
   hilt()
   retrofit()
   room()

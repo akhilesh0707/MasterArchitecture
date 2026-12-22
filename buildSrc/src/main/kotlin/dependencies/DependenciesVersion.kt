@@ -10,9 +10,15 @@ object DependenciesVersion {
   const val LIFECYCLE_RUNTIME_KTX = "2.11.1"
   const val LIFECYCLE_VIEWMODEL_KTX = "2.11.1"
   const val ACTIVITY_COMPOSE = "1.13.0"
+  const val ACTIVITY_KTX = "1.13.1"
+  const val APPCOMPAT = "1.8.0"
+  const val MATERIAL = "1.14.0"
   const val COROUTINES = "1.11.0"
   const val KOTLIN = "2.5.0"
   const val COMPOSE_BOM = "2026.12.00"
+
+  const val COMPOSE_MATERIAL = "1.13.1"
+  const val COMPOSE_RUNTIME = "2.11.1"
 
   const val RETROFIT = "3.0.0"
   const val OKHTTP = "5.5.1"

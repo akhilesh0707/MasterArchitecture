@@ -15,6 +15,15 @@ fun DependencyHandler.androidX() {
   implementation(Dependencies.ANDROIDX_COMPOSE_MATERIAL3)
 }
 
+fun DependencyHandler.androidUi() {
+  implementation(Dependencies.ANDROIDX_ACTIVITY_KTX)
+  implementation(Dependencies.ANDROIDX_APPCOMPAT)
+  implementation(Dependencies.GOOGLE_MATERIAL)
+}
+fun DependencyHandler.androidCompose() {
+  implementation(Dependencies.COMPOSE_MATERIAL)
+  implementation(Dependencies.COMPOSE_RUNTIME)
+}
 
 fun DependencyHandler.testDependencies() {
   testImplementation(TestDependencies.JUNIT)
