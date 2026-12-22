@@ -4,11 +4,11 @@ import com.aqube.data.constants.DISPATCHER_DEFAULT_TAG
 import com.aqube.data.constants.USER_ID_TAG
 import com.aqube.data.factory.ServiceFactory
 import com.aqube.data.source.NetworkDataSource
+import com.aqube.login.data.mapper.LoginMapper
+import com.aqube.login.data.mapper.LoginMapperImp
 import com.aqube.login.data.service.LoginServiceApi
 import com.aqube.login.data.source.LoginRemote
 import com.aqube.login.data.source.LoginRemoteImp
-import com.aqube.login.domain.mapper.LoginMapper
-import com.aqube.login.domain.mapper.LoginMapperImp
 import com.google.gson.Gson
 import dagger.Module
 import dagger.Provides

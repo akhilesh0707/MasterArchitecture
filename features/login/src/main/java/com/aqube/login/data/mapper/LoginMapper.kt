@@ -1,4 +1,4 @@
-package com.aqube.login.domain.mapper
+package com.aqube.login.data.mapper
 
 import com.aqube.login.data.responses.UserResponse
 import com.aqube.login.domain.model.User

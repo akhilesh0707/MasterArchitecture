@@ -1,6 +1,7 @@
 import dependencies.chucker
 import dependencies.dataStoreModule
 import dependencies.debugDependencies
+import dependencies.domainModule
 import dependencies.hilt
 import dependencies.okhttp
 import dependencies.protoDataStoreModule
@@ -18,6 +19,7 @@ android {
 }
 
 dependencies {
+  domainModule()
   dataStoreModule()
   protoDataStoreModule()
   chucker()

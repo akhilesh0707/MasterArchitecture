@@ -1,6 +1,6 @@
 package com.aqube.data.result
 
-import com.aqube.data.model.ErrorMessage
+import com.aqube.domain.model.ErrorMessage
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 

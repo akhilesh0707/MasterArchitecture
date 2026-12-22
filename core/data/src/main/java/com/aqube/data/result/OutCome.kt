@@ -1,6 +1,6 @@
 package com.aqube.data.result
 
-import com.aqube.data.model.ErrorMessage
+import com.aqube.domain.model.ErrorMessage
 
 sealed class OutCome<T> {
   abstract fun isSuccess(): Boolean
