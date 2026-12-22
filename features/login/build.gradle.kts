@@ -2,6 +2,7 @@ import dependencies.androidX
 import dependencies.coroutine
 import dependencies.dataModule
 import dependencies.debugDependencies
+import dependencies.domainModule
 import dependencies.hilt
 import dependencies.retrofit
 import dependencies.room
@@ -19,6 +20,7 @@ android {
 
 dependencies {
   dataModule()
+  domainModule()
   androidX()
   hilt()
   retrofit()

@@ -3,8 +3,8 @@ package com.aqube.data.source
 import com.aqube.data.constants.LOCATION_HEADERS
 import com.aqube.data.error.getDefaultErrorResponse
 import com.aqube.data.error.getErrorResponse
-import com.aqube.data.error.toDomain
 import com.aqube.data.interceptors.NoConnectivityException
+import com.aqube.data.mapper.toDomain
 import com.aqube.data.response.ErrorResponse
 import com.aqube.data.result.OutCome
 import com.aqube.data.source.DataSource.Companion.NO_INTERNET

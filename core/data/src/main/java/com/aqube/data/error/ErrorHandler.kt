@@ -1,19 +1,8 @@
 package com.aqube.data.error
 
-import com.aqube.data.model.ErrorMessage
 import com.aqube.data.response.ErrorResponse
 import com.google.gson.Gson
 import com.google.gson.JsonSyntaxException
-
-/**
- * Mapping [ErrorResponse] to [ErrorMessage]
- */
-fun ErrorResponse.toDomain(code: Int): ErrorMessage =
-  ErrorMessage(
-    code = code,
-    message = errorMessage,
-    errorFieldList = errorFieldList
-  )
 
 // Creating default error response
 fun getDefaultErrorResponse() =
