@@ -1,6 +1,5 @@
 package com.aqube.login.data.di
 
-import com.aqube.data.connectivity.NetworkMonitorInterface
 import com.aqube.data.constants.DISPATCHER_DEFAULT_TAG
 import com.aqube.data.constants.USER_ID_TAG
 import com.aqube.data.factory.ServiceFactory
@@ -33,10 +32,9 @@ class NetworkModule {
   fun provideNetworkDataSource(
     loginServiceApi: LoginServiceApi,
     gson: Gson,
-    networkMonitorInterface: NetworkMonitorInterface,
     @Named(USER_ID_TAG) userIdProvider: () -> String
   ): NetworkDataSource<LoginServiceApi> =
-    NetworkDataSource(loginServiceApi, gson, networkMonitorInterface, userIdProvider)
+    NetworkDataSource(loginServiceApi, gson, userIdProvider)
 
   @Provides
   @Singleton

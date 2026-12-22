@@ -4,14 +4,13 @@ import java.util.Locale
 import okhttp3.Interceptor
 import okhttp3.Response
 
-// Headers
 const val AUTHORIZATION_HEADER = "Authorization"
 const val ACCEPT_HEADER = "Accept"
 const val CONTENT_TYPE_HEADER = "Content-Type"
 const val ACCEPT_LANGUAGE_HEADER = "Accept-Language"
 const val CLIENT_ID_HEADER = "Client-Id"
+const val BEARER_PREFIX = "Bearer "
 
-// Header values
 const val JSON = "application/json"
 const val ENGLISH = "en-US"
 const val HINDI = "hi-IN"
@@ -38,7 +37,7 @@ class HeaderInterceptor(
         .addHeader(ACCEPT_LANGUAGE_HEADER, language)
 
     accessTokenProvider()?.takeIf { it.isNotBlank() }?.let { token ->
-      builder.addHeader(AUTHORIZATION_HEADER, "Bearer $token")
+      builder.header(AUTHORIZATION_HEADER, "$BEARER_PREFIX$token")
     }
 
     return chain.proceed(builder.build())

@@ -60,5 +60,6 @@ object Dependencies {
   const val PROTOBUF_JAVA_LITE = "com.google.protobuf:protobuf-javalite:${DependenciesVersion.PROTOBUF_LITE}"
   const val PROTOBUF_KOTLIN_LITE = "com.google.protobuf:protobuf-kotlin-lite:${DependenciesVersion.PROTOBUF_LITE}"
   const val PROTOC = "com.google.protobuf:protoc:${DependenciesVersion.PROTOBUF_LITE}"
-
+  const val CHUCKER_LIBRARY = "com.github.chuckerteam.chucker:library:${DependenciesVersion.CHUCKER}"
+  const val CHUCKER_NO_OP = "com.github.chuckerteam.chucker:library-no-op:${DependenciesVersion.CHUCKER}"
 }

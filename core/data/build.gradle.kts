@@ -1,3 +1,4 @@
+import dependencies.chucker
 import dependencies.dataStoreModule
 import dependencies.debugDependencies
 import dependencies.hilt
@@ -19,6 +20,7 @@ android {
 dependencies {
   dataStoreModule()
   protoDataStoreModule()
+  chucker()
   hilt()
   okhttp()
   retrofit()

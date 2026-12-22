@@ -26,4 +26,6 @@ object DependenciesVersion {
   const val PROTOBUF_PLUGIN = "0.10.1"
   const val PROTOBUF_LITE = "4.36.2"
 
+  const val CHUCKER = "4.4.0"
+
 }
