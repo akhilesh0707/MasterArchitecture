@@ -1,10 +1,20 @@
 package com.aqube.login.presentation.view
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import com.aqube.login.presentation.viewmodel.LoginViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
-class LoginActivity : AppCompatActivity() {
+@AndroidEntryPoint
+class LoginActivity : ComponentActivity() {
+  private val viewModel: LoginViewModel by viewModels()
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    setContent {
+      LoginScreen(loginViewModel = viewModel)
+    }
   }
 }
