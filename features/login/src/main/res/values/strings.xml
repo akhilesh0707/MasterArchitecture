@@ -1,1 +1,8 @@
-<resources />
+<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+    <string name="no_error" />
+    <string name="incorrect_username">Incorrect username</string>
+    <string name="incorrect_password">Incorrect password</string>
+    <string name="incorrect_username_length">Username length should be more than 5</string>
+    <string name="incorrect_password_length">Password length should be more than 6</string>
+</resources>
