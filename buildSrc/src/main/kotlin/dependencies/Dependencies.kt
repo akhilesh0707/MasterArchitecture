@@ -8,7 +8,6 @@ object Dependencies {
   const val ANDROIDX_ACTIVITY_COMPOSE =
     "androidx.activity:activity-compose:${DependenciesVersion.ACTIVITY_COMPOSE}"
   const val ANDROIDX_ACTIVITY_KTX = "androidx.activity:activity-ktx:${DependenciesVersion.ACTIVITY_KTX}"
-  const val ANDROIDX_APPCOMPAT = "androidx.appcompat:appcompat:${DependenciesVersion.APPCOMPAT}"
   const val GOOGLE_MATERIAL = "com.google.android.material:material:${DependenciesVersion.MATERIAL}"
   const val COMPOSE_MATERIAL = "androidx.compose.material:material:${DependenciesVersion.COMPOSE_MATERIAL}"
   const val COMPOSE_RUNTIME = "androidx.lifecycle:lifecycle-runtime-compose:${DependenciesVersion.COMPOSE_RUNTIME}"

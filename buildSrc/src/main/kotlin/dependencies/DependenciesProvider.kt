@@ -17,7 +17,6 @@ fun DependencyHandler.androidX() {
 
 fun DependencyHandler.androidUi() {
   implementation(Dependencies.ANDROIDX_ACTIVITY_KTX)
-  implementation(Dependencies.ANDROIDX_APPCOMPAT)
   implementation(Dependencies.GOOGLE_MATERIAL)
 }
 fun DependencyHandler.androidCompose() {

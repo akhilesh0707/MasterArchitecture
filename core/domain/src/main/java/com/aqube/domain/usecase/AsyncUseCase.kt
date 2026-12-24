@@ -11,7 +11,7 @@ abstract class AsyncUseCase<I, R> : UseCase<R> {
   suspend fun execute(
     input: I,
     success: suspend (R) -> Unit = {},
-    empty: suspend () -> Unit,
+    empty: suspend () -> Unit = {},
     error: suspend (ErrorMessage) -> Unit
   ) {
     this.success = success
