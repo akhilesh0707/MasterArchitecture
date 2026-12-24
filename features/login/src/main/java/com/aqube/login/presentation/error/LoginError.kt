@@ -2,8 +2,7 @@ package com.aqube.login.presentation.error
 
 import com.aqube.login.R
 
-
-sealed class LoginError : Error() {
+sealed class LoginError {
   abstract fun getErrorMessage(): Int
 
   // No Entry - default state

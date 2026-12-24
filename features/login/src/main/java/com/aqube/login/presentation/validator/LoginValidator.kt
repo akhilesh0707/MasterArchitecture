@@ -40,4 +40,8 @@ object LoginValidator {
     userName.count() > USERNAME_LENGTH
 
   private fun String.isAlphaNumeric() = matches("[a-zA-Z0-9]+".toRegex())
+
+  fun canDoLogin(usernameError: LoginError, passwordError: LoginError): Boolean {
+    return usernameError == LoginError.NoError && passwordError == LoginError.NoError
+  }
 }

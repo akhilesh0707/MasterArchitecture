@@ -65,7 +65,7 @@ fun LoginScreen(loginViewModel: LoginViewModel) {
           performDefaultAction()
           focusManager.clearFocus()
           if (isFormValid) {
-            loginViewModel.login(usernameState.text.toString(), passwordState.text.toString())
+            loginViewModel.login()
           }
         }
       )
@@ -78,7 +78,7 @@ fun LoginScreen(loginViewModel: LoginViewModel) {
         enabled = isFormValid,
         onClick = {
           focusManager.clearFocus()
-          loginViewModel.login(usernameState.text.toString(), passwordState.text.toString())
+          loginViewModel.login()
         }
       ) {
         Text("Login")
