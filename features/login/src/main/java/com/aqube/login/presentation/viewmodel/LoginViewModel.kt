@@ -66,9 +66,7 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase)
           password = viewState.value.password,
         ),
         success = {
-
         },
-        empty = {},
         error = {},
       )
     }
