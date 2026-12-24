@@ -7,29 +7,60 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedSecureTextField
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.aqube.login.R
+import com.aqube.login.presentation.protocol.LoginInput
+import com.aqube.login.presentation.protocol.LoginOutput
+import com.aqube.login.presentation.protocol.LoginViewState
 import com.aqube.login.presentation.viewmodel.LoginViewModel
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
-fun LoginScreen(loginViewModel: LoginViewModel) {
-  val usernameState = rememberTextFieldState()
-  val passwordState = rememberTextFieldState()
+fun LoginScreen(loginViewState: LoginViewState, loginViewModel: LoginViewModel) {
   val focusManager = LocalFocusManager.current
-  val isFormValid = usernameState.text.isNotBlank() && passwordState.text.isNotBlank()
+  val usernameState = rememberTextFieldState(initialText = loginViewState.username)
+  val passwordState = rememberTextFieldState(initialText = loginViewState.password)
+
+  LaunchedEffect(usernameState) {
+    snapshotFlow { usernameState.text.toString() }.collectLatest { text ->
+      if (text != loginViewState.username) {
+        loginViewModel.setInput(LoginInput.UserNameUpdated(text))
+      }
+    }
+  }
+
+  LaunchedEffect(passwordState) {
+    snapshotFlow { passwordState.text.toString() }.collectLatest { text ->
+      if (text != loginViewState.password) {
+        loginViewModel.setInput(LoginInput.PasswordUpdated(text))
+      }
+    }
+  }
+
+  LaunchedEffect(loginViewModel) {
+    loginViewModel.viewOutput.collect { output ->
+      when (output) {
+        is LoginOutput.NavigateToRegister -> {}
+        LoginOutput.NavigateToMain -> {}
+        is LoginOutput.ShowError -> {}
+      }
+    }
+  }
 
   Surface(modifier = Modifier.fillMaxSize()) {
     Column(
@@ -37,26 +68,27 @@ fun LoginScreen(loginViewModel: LoginViewModel) {
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.Center
     ) {
-      OutlinedTextField(
+      // Username
+      CustomTextField(
         state = usernameState,
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(top = 16.dp),
-        label = { Text("Username") },
-        lineLimits = TextFieldLineLimits.SingleLine,
+        modifier = Modifier.padding(top = 16.dp),
+        label = stringResource(id = R.string.username_label),
+        showError = loginViewState.showUsernameError(),
+        errorText = stringResource(id = loginViewState.usernameError.getErrorMessage()),
         keyboardOptions = KeyboardOptions(
           keyboardType = KeyboardType.Email,
           imeAction = ImeAction.Next
         )
       )
 
-      OutlinedSecureTextField(
+      // Password
+      CustomTextField(
         state = passwordState,
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(top = 16.dp),
-        label = { Text("Password") },
-        textObfuscationMode = TextObfuscationMode.RevealLastTyped,
+        modifier = Modifier.padding(top = 16.dp),
+        label = stringResource(id = R.string.password_label),
+        isPassword = true,
+        showError = loginViewState.showPasswordError(),
+        errorText = stringResource(id = loginViewState.passwordError.getErrorMessage()),
         keyboardOptions = KeyboardOptions(
           keyboardType = KeyboardType.Password,
           imeAction = ImeAction.Done
@@ -64,8 +96,8 @@ fun LoginScreen(loginViewModel: LoginViewModel) {
         onKeyboardAction = { performDefaultAction ->
           performDefaultAction()
           focusManager.clearFocus()
-          if (isFormValid) {
-            loginViewModel.login()
+          if (loginViewState.isLoginButtonEnabled) {
+            loginViewModel.setInput(LoginInput.LoginButtonClicked)
           }
         }
       )
@@ -75,13 +107,20 @@ fun LoginScreen(loginViewModel: LoginViewModel) {
           .fillMaxWidth()
           .padding(top = 24.dp)
           .height(48.dp),
-        enabled = isFormValid,
+        enabled = loginViewState.isLoginButtonEnabled,
         onClick = {
           focusManager.clearFocus()
-          loginViewModel.login()
+          loginViewModel.setInput(LoginInput.LoginButtonClicked)
         }
       ) {
-        Text("Login")
+        Text(text = stringResource(id = R.string.login_button_label))
+      }
+
+      TextButton(
+        modifier = Modifier.padding(top = 8.dp),
+        onClick = { loginViewModel.setInput(LoginInput.RegisterButtonClicked) }
+      ) {
+        Text(text = stringResource(id = R.string.register_button_label))
       }
     }
   }

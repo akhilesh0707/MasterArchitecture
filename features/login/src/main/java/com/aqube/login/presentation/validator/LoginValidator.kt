@@ -7,23 +7,21 @@ private const val PASSWORD_MIN_LENGTH = 6
 private const val PASSWORD_MAX_LENGTH = 10
 
 object LoginValidator {
-  fun usernameError(username: String): LoginError {
-    return when {
+  fun usernameError(username: String): LoginError =
+    when {
       username.isEmpty() -> LoginError.NoEntry
       !isValidUserNameLength(username) -> LoginError.InCorrectUsernameLength
       !username.isAlphaNumeric() -> LoginError.InCorrectUsername
       else -> LoginError.NoError
     }
-  }
 
-  fun passwordError(password: String): LoginError {
-    return when {
+  fun passwordError(password: String): LoginError =
+    when {
       password.isEmpty() -> LoginError.NoEntry
       !isValidPasswordLength(password) -> LoginError.InCorrectPasswordLength
       !password.isAlphaNumericWithSpecialCharacters() -> LoginError.InCorrectPassword
       else -> LoginError.NoError
     }
-  }
 
   private fun String.isAlphaNumericWithSpecialCharacters(): Boolean {
     val containsLowerCase = any { it.isLowerCase() }
@@ -39,9 +37,9 @@ object LoginValidator {
   private fun isValidUserNameLength(userName: String): Boolean =
     userName.count() > USERNAME_LENGTH
 
-  private fun String.isAlphaNumeric() = matches("[a-zA-Z0-9]+".toRegex())
+  private fun String.isAlphaNumeric() =
+    matches("[a-zA-Z0-9]+".toRegex())
 
-  fun canDoLogin(usernameError: LoginError, passwordError: LoginError): Boolean {
-    return usernameError == LoginError.NoError && passwordError == LoginError.NoError
-  }
+  fun canDoLogin(usernameError: LoginError, passwordError: LoginError): Boolean =
+    usernameError == LoginError.NoError && passwordError == LoginError.NoError
 }

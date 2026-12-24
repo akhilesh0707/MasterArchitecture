@@ -21,8 +21,10 @@ data class LoginViewState(
   val password: String = "",
   val isLoginButtonEnabled: Boolean = false,
   val usernameError: LoginError = LoginError.NoEntry,
-  val passwordError: LoginError = LoginError.NoEntry,
+  val passwordError: LoginError = LoginError.NoEntry
 ) {
-  fun showUsernameError() = usernameError != LoginError.NoError && usernameError != LoginError.NoEntry
-  fun showPasswordError() = passwordError != LoginError.NoError && passwordError != LoginError.NoEntry
+  fun showUsernameError() =
+    usernameError != LoginError.NoError && usernameError != LoginError.NoEntry
+  fun showPasswordError() =
+    passwordError != LoginError.NoError && passwordError != LoginError.NoEntry
 }
