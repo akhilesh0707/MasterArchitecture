@@ -52,11 +52,12 @@ fun LoginScreen(loginViewState: LoginViewState, loginViewModel: LoginViewModel) 
     }
   }
 
+  // React to viewOutput
   LaunchedEffect(loginViewModel) {
     loginViewModel.viewOutput.collect { output ->
       when (output) {
         is LoginOutput.NavigateToRegister -> {}
-        LoginOutput.NavigateToMain -> {}
+        is LoginOutput.NavigateToMain -> {}
         is LoginOutput.ShowError -> {}
       }
     }
