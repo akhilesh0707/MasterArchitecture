@@ -1,4 +1,7 @@
+import dependencies.androidCompose
+import dependencies.androidX
 import dependencies.debugDependencies
+import dependencies.domainModule
 import dependencies.hilt
 import dependencies.testDependencies
 import dependencies.testImpDependencies
@@ -13,6 +16,9 @@ android {
 }
 
 dependencies {
+  domainModule()
+  androidX()
+  androidCompose()
   hilt()
   testDependencies()
   testImpDependencies()
