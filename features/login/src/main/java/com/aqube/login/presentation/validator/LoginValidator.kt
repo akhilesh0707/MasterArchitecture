@@ -4,7 +4,7 @@ import com.aqube.login.presentation.error.LoginError
 
 private const val USERNAME_LENGTH = 5
 private const val PASSWORD_MIN_LENGTH = 6
-private const val PASSWORD_MAX_LENGTH = 10
+private const val PASSWORD_MAX_LENGTH = 16
 
 object LoginValidator {
   fun usernameError(username: String): LoginError =
@@ -38,7 +38,7 @@ object LoginValidator {
     userName.count() > USERNAME_LENGTH
 
   private fun String.isAlphaNumeric() =
-    matches("[a-zA-Z0-9]+".toRegex())
+    matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$".toRegex())
 
   fun canDoLogin(usernameError: LoginError, passwordError: LoginError): Boolean =
     usernameError == LoginError.NoError && passwordError == LoginError.NoError
