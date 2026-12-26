@@ -4,4 +4,5 @@
     <string name="no_data">No data available</string>
     <string name="cannot_proceed">"Cannot proceed"</string>
     <string name="retry_button_label">Retry</string>
+    <string name="no_result">No result</string>
 </resources>

@@ -3,7 +3,7 @@ package com.aqube.presentation
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import com.aqube.domain.model.ErrorMessage
-import com.aqube.presentation.views.EmptyView
+import com.aqube.presentation.views.EmptyScreenView
 import com.aqube.presentation.views.ErrorFullScreenView
 import com.aqube.presentation.views.ErrorPopupView
 import com.aqube.presentation.views.FullScreenLoadingView
@@ -109,7 +109,7 @@ sealed class StateRenderer<out S, O> {
       stateRenderer.block()
 
       when (stateRenderer) {
-        is Empty -> EmptyView(stateRenderer.emptyMessage)
+        is Empty -> EmptyScreenView(stateRenderer.emptyMessage)
         is ErrorFullScreen -> ErrorFullScreenView(stateRenderer.errorMessage, retryAction)
         is ErrorPopup -> ErrorPopupView(stateRenderer.errorMessage, retryAction)
         is FullScreenLoading -> FullScreenLoadingView(stateRenderer.loadingMessage)
