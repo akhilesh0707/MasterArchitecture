@@ -21,36 +21,22 @@ sealed class StateRenderer<out S, O> {
 
   /**  Loading state */
   // 1 - Popup loading state
-  data class LoadingPopup<S, O>(
-    val viewState: S,
-    @StringRes val loadingMessage: Int = R.string.loading
-  ) : StateRenderer<S, O>()
+  data class LoadingPopup<S, O>(val viewState: S, @StringRes val loadingMessage: Int = R.string.loading) :
+    StateRenderer<S, O>()
 
   // 2 - Full screen loading state
-  data class FullScreenLoading<S, O>(
-    val viewState: S,
-    @StringRes val loadingMessage: Int = R.string.loading
-  ) :
+  data class FullScreenLoading<S, O>(val viewState: S, @StringRes val loadingMessage: Int = R.string.loading) :
     StateRenderer<S, O>()
 
   /** Error state */
   // 1 - Popup error state
-  data class ErrorPopup<S, O>(
-    val viewState: S,
-    val errorMessage: ErrorMessage
-  ) : StateRenderer<S, O>()
+  data class ErrorPopup<S, O>(val viewState: S, val errorMessage: ErrorMessage) : StateRenderer<S, O>()
 
   // 2 - Full screen error state
-  data class ErrorFullScreen<S, O>(
-    val viewState: S,
-    val errorMessage: ErrorMessage
-  ) : StateRenderer<S, O>()
+  data class ErrorFullScreen<S, O>(val viewState: S, val errorMessage: ErrorMessage) : StateRenderer<S, O>()
 
   /**  Empty state */
-  data class Empty<S, O>(
-    val viewState: S,
-    @StringRes val emptyMessage: Int = R.string.no_data
-  ) : StateRenderer<S, O>()
+  data class Empty<S, O>(val viewState: S, @StringRes val emptyMessage: Int = R.string.no_data) : StateRenderer<S, O>()
 
   /**  Success state */
   data class Success<S, O>(val output: O) : StateRenderer<S, O>()
@@ -80,7 +66,6 @@ sealed class StateRenderer<out S, O> {
     return this
   }
 
-
   @Composable
   fun onErrorState(action: @Composable (S) -> Unit): StateRenderer<S, O> {
     if (this is ErrorPopup) {
@@ -105,7 +90,7 @@ sealed class StateRenderer<out S, O> {
       stateRenderer: StateRenderer<S, O>,
       block: @Composable StateRenderer<S, O>.() -> Unit
     ): StateRenderer<S, O> {
-      //Show this before doing anything
+      // Show this before doing anything
       stateRenderer.block()
 
       when (stateRenderer) {
