@@ -5,4 +5,5 @@
     <string name="cannot_proceed">"Cannot proceed"</string>
     <string name="retry_button_label">Retry</string>
     <string name="no_result">No result</string>
+    <string name="dismiss_button_label">Dismiss</string>
 </resources>
