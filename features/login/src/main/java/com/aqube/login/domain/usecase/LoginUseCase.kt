@@ -1,9 +1,9 @@
 package com.aqube.login.domain.usecase
 
+import com.aqube.domain.model.User
 import com.aqube.domain.result.OutCome
 import com.aqube.domain.usecase.AsyncUseCase
 import com.aqube.login.data.source.LoginRemote
-import com.aqube.login.domain.model.User
 import javax.inject.Inject
 
 class LoginUseCase @Inject constructor(private val loginRemote: LoginRemote) :

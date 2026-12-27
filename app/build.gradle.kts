@@ -12,11 +12,13 @@ import dependencies.hilt
 import dependencies.hiltCompose
 import dependencies.homeModule
 import dependencies.loginModule
+import dependencies.navigatorModule
 import dependencies.okhttp
 import dependencies.presentationModule
 import dependencies.protoDataStoreModule
 import dependencies.retrofit
 import dependencies.room
+import dependencies.signupModule
 import dependencies.testDependencies
 import dependencies.testImpDependencies
 import flavors.BuildFlavor
@@ -115,11 +117,13 @@ dependencies {
   // Modules
   homeModule()
   loginModule()
+  signupModule()
   dataModule() // not needed for testing added here
   dataStoreModule()
   protoDataStoreModule()
   domainModule()
   presentationModule()
+  navigatorModule()
   // Dependencies
   androidX()
   hilt()

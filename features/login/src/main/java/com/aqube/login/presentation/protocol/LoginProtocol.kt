@@ -1,16 +1,18 @@
 package com.aqube.login.presentation.protocol
 
+import com.aqube.domain.model.User
 import com.aqube.login.presentation.error.LoginError
 
 sealed class LoginInput {
   data class UserNameUpdated(val username: String) : LoginInput()
   data class PasswordUpdated(val password: String) : LoginInput()
   object LoginButtonClicked : LoginInput()
-  object RegisterButtonClicked : LoginInput()
+  object SignUpButtonClicked : LoginInput()
 }
 
 sealed class LoginOutput {
-  object NavigateToRegister : LoginOutput()
+  data class NavigateToMain(val user: User) : LoginOutput()
+  object NavigateToSignUp : LoginOutput()
 }
 
 data class LoginViewState(
@@ -22,6 +24,7 @@ data class LoginViewState(
 ) {
   fun showUsernameError() =
     usernameError != LoginError.NoError && usernameError != LoginError.NoEntry
+
   fun showPasswordError() =
     passwordError != LoginError.NoError && passwordError != LoginError.NoEntry
 }

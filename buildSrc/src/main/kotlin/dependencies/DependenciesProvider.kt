@@ -113,7 +113,9 @@ fun DependencyHandler.domainModule() = moduleImplementation(project(":core:domai
 fun DependencyHandler.presentationModule() = moduleImplementation(project(":core:presentation"))
 fun DependencyHandler.dataStoreModule() = moduleImplementation(project(":core:datastore"))
 fun DependencyHandler.protoDataStoreModule() = moduleImplementation(project(":core:protodatasource"))
+fun DependencyHandler.navigatorModule() = moduleImplementation(project(":core:navigator"))
 
 // Feature modules
 fun DependencyHandler.loginModule() = moduleImplementation(project(":features:login"))
 fun DependencyHandler.homeModule() = moduleImplementation(project(":features:home"))
+fun DependencyHandler.signupModule() = moduleImplementation(project(":features:signup"))

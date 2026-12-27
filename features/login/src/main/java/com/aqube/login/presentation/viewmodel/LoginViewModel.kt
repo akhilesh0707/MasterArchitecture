@@ -2,7 +2,7 @@ package com.aqube.login.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aqube.login.domain.model.User
+import com.aqube.domain.model.User
 import com.aqube.login.domain.usecase.LoginUseCase
 import com.aqube.login.presentation.protocol.LoginInput
 import com.aqube.login.presentation.protocol.LoginOutput
@@ -38,7 +38,7 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase)
       is LoginInput.LoginButtonClicked -> login()
       is LoginInput.PasswordUpdated -> updateState { copy(password = input.password) }
       is LoginInput.UserNameUpdated -> updateState { copy(username = input.username) }
-      is LoginInput.RegisterButtonClicked -> setOutput { LoginOutput.NavigateToRegister }
+      is LoginInput.SignUpButtonClicked -> setOutput { LoginOutput.NavigateToSignUp }
     }
   }
 

@@ -1,3 +1,4 @@
+import dependencies.dataStore
 import dependencies.debugDependencies
 import dependencies.hilt
 import dependencies.testDependencies
@@ -14,6 +15,7 @@ android {
 
 dependencies {
   hilt()
+  dataStore()
   testDependencies()
   testImpDependencies()
   debugDependencies()

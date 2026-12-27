@@ -1,7 +1,16 @@
+import dependencies.androidCompose
+import dependencies.androidUi
 import dependencies.androidX
 import dependencies.coroutine
+import dependencies.dataModule
 import dependencies.debugDependencies
+import dependencies.domainModule
 import dependencies.hilt
+import dependencies.navigation
+import dependencies.navigationCompose
+import dependencies.navigatorModule
+import dependencies.presentationModule
+import dependencies.retrofit
 import dependencies.room
 import dependencies.testDependencies
 import dependencies.testImpDependencies
@@ -16,8 +25,17 @@ android {
 }
 
 dependencies {
+  dataModule()
+  domainModule()
+  presentationModule()
+  navigatorModule()
   androidX()
+  androidUi()
+  androidCompose()
+  navigation()
+  navigationCompose()
   hilt()
+  retrofit()
   room()
   coroutine()
   testDependencies()
