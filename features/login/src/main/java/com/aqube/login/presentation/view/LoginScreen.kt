@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -23,22 +24,66 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aqube.login.R
 import com.aqube.login.presentation.protocol.LoginInput
 import com.aqube.login.presentation.protocol.LoginOutput
 import com.aqube.login.presentation.protocol.LoginViewState
 import com.aqube.login.presentation.viewmodel.LoginViewModel
+import com.aqube.presentation.StateRenderer
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
-fun LoginScreen(loginViewState: LoginViewState, loginViewModel: LoginViewModel) {
+fun LoginScreen(
+  loginViewModel: LoginViewModel,
+  onNavigateToMain: () -> Unit = {},
+  onNavigateToRegister: () -> Unit = {}
+) {
+  val stateRenderer by loginViewModel.stateRendererFlow.collectAsStateWithLifecycle()
+
+  // React to one-off navigation outputs
+  LaunchedEffect(loginViewModel) {
+    loginViewModel.viewOutput.collect { output ->
+      when (output) {
+        is LoginOutput.NavigateToRegister -> onNavigateToRegister()
+      }
+    }
+  }
+
+  StateRenderer.of(
+    retryAction = { loginViewModel.setInput(LoginInput.LoginButtonClicked) },
+    stateRenderer = stateRenderer
+  ) {
+    onUiState { viewState ->
+      LoginContent(viewState = viewState, loginViewModel = loginViewModel)
+    }
+    onLoadingState { viewState ->
+      LoginContent(viewState = viewState, loginViewModel = loginViewModel)
+    }
+    onErrorState { viewState ->
+      // Uncomment this so the form stays visible behind ErrorPopupView
+      LoginContent(viewState = viewState, loginViewModel = loginViewModel)
+    }
+    onSuccessState { user ->
+      // Render the form in the background while transitioning so there is no white flash
+      LoginContent(viewState = loginViewModel.viewState.collectAsState().value, loginViewModel = loginViewModel)
+      // Trigger actual navigation to MainActivity
+      LaunchedEffect(user) {
+        onNavigateToMain()
+      }
+    }
+  }
+}
+
+@Composable
+private fun LoginContent(viewState: LoginViewState, loginViewModel: LoginViewModel) {
   val focusManager = LocalFocusManager.current
-  val usernameState = rememberTextFieldState(initialText = loginViewState.username)
-  val passwordState = rememberTextFieldState(initialText = loginViewState.password)
+  val usernameState = rememberTextFieldState(initialText = viewState.username)
+  val passwordState = rememberTextFieldState(initialText = viewState.password)
 
   LaunchedEffect(usernameState) {
     snapshotFlow { usernameState.text.toString() }.collectLatest { text ->
-      if (text != loginViewState.username) {
+      if (text != viewState.username) {
         loginViewModel.setInput(LoginInput.UserNameUpdated(text))
       }
     }
@@ -46,19 +91,8 @@ fun LoginScreen(loginViewState: LoginViewState, loginViewModel: LoginViewModel) 
 
   LaunchedEffect(passwordState) {
     snapshotFlow { passwordState.text.toString() }.collectLatest { text ->
-      if (text != loginViewState.password) {
+      if (text != viewState.password) {
         loginViewModel.setInput(LoginInput.PasswordUpdated(text))
-      }
-    }
-  }
-
-  // React to viewOutput
-  LaunchedEffect(loginViewModel) {
-    loginViewModel.viewOutput.collect { output ->
-      when (output) {
-        is LoginOutput.NavigateToRegister -> {}
-        is LoginOutput.NavigateToMain -> {}
-        is LoginOutput.ShowError -> {}
       }
     }
   }
@@ -69,27 +103,25 @@ fun LoginScreen(loginViewState: LoginViewState, loginViewModel: LoginViewModel) 
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.Center
     ) {
-      // Username
       CustomTextField(
         state = usernameState,
         modifier = Modifier.padding(top = 16.dp),
         label = stringResource(id = R.string.username_label),
-        showError = loginViewState.showUsernameError(),
-        errorText = stringResource(id = loginViewState.usernameError.getErrorMessage()),
+        showError = viewState.showUsernameError(),
+        errorText = stringResource(id = viewState.usernameError.getErrorMessage()),
         keyboardOptions = KeyboardOptions(
           keyboardType = KeyboardType.Email,
           imeAction = ImeAction.Next
         )
       )
 
-      // Password
       CustomTextField(
         state = passwordState,
         modifier = Modifier.padding(top = 16.dp),
         label = stringResource(id = R.string.password_label),
         isPassword = true,
-        showError = loginViewState.showPasswordError(),
-        errorText = stringResource(id = loginViewState.passwordError.getErrorMessage()),
+        showError = viewState.showPasswordError(),
+        errorText = stringResource(id = viewState.passwordError.getErrorMessage()),
         keyboardOptions = KeyboardOptions(
           keyboardType = KeyboardType.Password,
           imeAction = ImeAction.Done
@@ -97,7 +129,7 @@ fun LoginScreen(loginViewState: LoginViewState, loginViewModel: LoginViewModel) 
         onKeyboardAction = { performDefaultAction ->
           performDefaultAction()
           focusManager.clearFocus()
-          if (loginViewState.isLoginButtonEnabled) {
+          if (viewState.isLoginButtonEnabled) {
             loginViewModel.setInput(LoginInput.LoginButtonClicked)
           }
         }
@@ -108,7 +140,7 @@ fun LoginScreen(loginViewState: LoginViewState, loginViewModel: LoginViewModel) 
           .fillMaxWidth()
           .padding(top = 24.dp)
           .height(48.dp),
-        enabled = loginViewState.isLoginButtonEnabled,
+        enabled = viewState.isLoginButtonEnabled,
         onClick = {
           focusManager.clearFocus()
           loginViewModel.setInput(LoginInput.LoginButtonClicked)

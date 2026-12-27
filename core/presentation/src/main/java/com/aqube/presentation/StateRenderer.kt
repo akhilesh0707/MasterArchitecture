@@ -6,7 +6,7 @@ import com.aqube.domain.model.ErrorMessage
 import com.aqube.presentation.views.EmptyScreenView
 import com.aqube.presentation.views.ErrorFullScreenView
 import com.aqube.presentation.views.ErrorPopupView
-import com.aqube.presentation.views.FullScreenLoadingView
+import com.aqube.presentation.views.LoadingFullScreenView
 import com.aqube.presentation.views.LoadingPopupView
 
 /**
@@ -25,7 +25,7 @@ sealed class StateRenderer<out S, O> {
     StateRenderer<S, O>()
 
   // 2 - Full screen loading state
-  data class FullScreenLoading<S, O>(val viewState: S, @StringRes val loadingMessage: Int = R.string.loading) :
+  data class LoadingFullScreen<S, O>(val viewState: S, @StringRes val loadingMessage: Int = R.string.loading) :
     StateRenderer<S, O>()
 
   /** Error state */
@@ -50,16 +50,17 @@ sealed class StateRenderer<out S, O> {
   }
 
   @Composable
-  fun onLoading(action: @Composable (S) -> Unit): StateRenderer<S, O> {
+  fun onLoadingState(action: @Composable (S) -> Unit): StateRenderer<S, O> {
     if (this is LoadingPopup) {
       action(viewState)
-    } else if (this is FullScreenLoading) {
+    } else if (this is LoadingFullScreen) {
       action(viewState)
     }
     return this
   }
 
-  fun onSuccess(action: (O) -> Unit): StateRenderer<S, O> {
+  @Composable
+  fun onSuccessState(action: @Composable (O) -> Unit): StateRenderer<S, O> {
     if (this is Success) {
       action(output)
     }
@@ -76,7 +77,7 @@ sealed class StateRenderer<out S, O> {
     return this
   }
 
-  fun onEmpty(action: () -> Unit): StateRenderer<S, O> {
+  fun onEmptyState(action: () -> Unit): StateRenderer<S, O> {
     if (this is Empty) {
       action()
     }
@@ -97,7 +98,7 @@ sealed class StateRenderer<out S, O> {
         is Empty -> EmptyScreenView(stateRenderer.emptyMessage)
         is ErrorFullScreen -> ErrorFullScreenView(stateRenderer.errorMessage, retryAction)
         is ErrorPopup -> ErrorPopupView(stateRenderer.errorMessage, retryAction)
-        is FullScreenLoading -> FullScreenLoadingView(stateRenderer.loadingMessage)
+        is LoadingFullScreen -> LoadingFullScreenView(stateRenderer.loadingMessage)
         is LoadingPopup -> LoadingPopupView(stateRenderer.loadingMessage)
         else -> {}
       }
