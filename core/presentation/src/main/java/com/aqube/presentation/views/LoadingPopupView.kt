@@ -27,18 +27,23 @@ fun LoadingPopupView(loadingMessage: Int) {
     content = {
       Box(
         modifier = Modifier
-          .padding(all = 16.dp)
-          .size(150.dp)
           .background(
             color = Color.White,
             shape = RoundedCornerShape(size = 8.dp)
           ),
         contentAlignment = Alignment.Center
       ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-          CircularProgressIndicator(modifier = Modifier.size(80.dp))
+        Column(
+          modifier = Modifier.padding(all = 16.dp),
+          horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+          CircularProgressIndicator(
+            modifier = Modifier
+              .padding(16.dp)
+              .size(80.dp)
+          )
           Text(
-            modifier = Modifier.padding(top = 60.dp, bottom = 24.dp),
+            modifier = Modifier.padding(all = 16.dp),
             text = stringResource(id = loadingMessage),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium
