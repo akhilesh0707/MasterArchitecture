@@ -118,3 +118,4 @@ fun DependencyHandler.navigatorModule() = moduleImplementation(project(":core:na
 // Feature modules
 fun DependencyHandler.loginModule() = moduleImplementation(project(":features:login"))
 fun DependencyHandler.homeModule() = moduleImplementation(project(":features:home"))
+fun DependencyHandler.signupModule() = moduleImplementation(project(":features:signup"))

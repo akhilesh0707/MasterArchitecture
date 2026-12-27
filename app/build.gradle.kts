@@ -18,6 +18,7 @@ import dependencies.presentationModule
 import dependencies.protoDataStoreModule
 import dependencies.retrofit
 import dependencies.room
+import dependencies.signupModule
 import dependencies.testDependencies
 import dependencies.testImpDependencies
 import flavors.BuildFlavor
@@ -116,6 +117,7 @@ dependencies {
   // Modules
   homeModule()
   loginModule()
+  signupModule()
   dataModule() // not needed for testing added here
   dataStoreModule()
   protoDataStoreModule()
