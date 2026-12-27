@@ -12,6 +12,7 @@ import dependencies.hilt
 import dependencies.hiltCompose
 import dependencies.homeModule
 import dependencies.loginModule
+import dependencies.navigatorModule
 import dependencies.okhttp
 import dependencies.presentationModule
 import dependencies.protoDataStoreModule
@@ -120,6 +121,7 @@ dependencies {
   protoDataStoreModule()
   domainModule()
   presentationModule()
+  navigatorModule()
   // Dependencies
   androidX()
   hilt()
