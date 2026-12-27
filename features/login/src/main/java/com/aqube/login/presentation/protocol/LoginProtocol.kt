@@ -1,6 +1,5 @@
 package com.aqube.login.presentation.protocol
 
-import com.aqube.domain.model.ErrorMessage
 import com.aqube.login.presentation.error.LoginError
 
 sealed class LoginInput {
@@ -11,9 +10,7 @@ sealed class LoginInput {
 }
 
 sealed class LoginOutput {
-  object NavigateToMain : LoginOutput()
   object NavigateToRegister : LoginOutput()
-  data class ShowError(val errorMessage: ErrorMessage) : LoginOutput()
 }
 
 data class LoginViewState(
