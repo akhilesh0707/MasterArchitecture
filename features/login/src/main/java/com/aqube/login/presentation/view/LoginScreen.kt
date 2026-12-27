@@ -24,28 +24,36 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.aqube.domain.model.toJson
 import com.aqube.login.R
 import com.aqube.login.presentation.protocol.LoginInput
 import com.aqube.login.presentation.protocol.LoginOutput
 import com.aqube.login.presentation.protocol.LoginViewState
 import com.aqube.login.presentation.viewmodel.LoginViewModel
+import com.aqube.navigator.code.AppNavigator
+import com.aqube.navigator.destinations.HomeDestination
+import com.aqube.navigator.destinations.Screens
 import com.aqube.presentation.StateRenderer
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
-fun LoginScreen(
-  loginViewModel: LoginViewModel,
-  onNavigateToMain: () -> Unit = {},
-  onNavigateToSignUp: () -> Unit = {}
-) {
+fun LoginScreen(appNavigator: AppNavigator) {
+  val loginViewModel: LoginViewModel = hiltViewModel()
   val stateRenderer by loginViewModel.stateRendererFlow.collectAsStateWithLifecycle()
 
   // React to one-off navigation outputs
   LaunchedEffect(loginViewModel) {
     loginViewModel.viewOutput.collect { output ->
       when (output) {
-        is LoginOutput.NavigateToSignUp -> onNavigateToSignUp()
+        is LoginOutput.NavigateToSignUp -> appNavigator.navigate(destination = Screens.SignUpScreenRoute.route)
+
+        is LoginOutput.NavigateToMain -> {
+          appNavigator.navigate(
+            destination = HomeDestination.createRoute(user = output.user.toJson(), output.user.fullName, age = 41)
+          )
+        }
       }
     }
   }
@@ -69,7 +77,7 @@ fun LoginScreen(
       LoginContent(viewState = loginViewModel.viewState.collectAsState().value, loginViewModel = loginViewModel)
       // Trigger actual navigation to MainActivity
       LaunchedEffect(user) {
-        onNavigateToMain()
+        appNavigator.navigate(destination = HomeDestination.createRoute(user = user.toJson(), user.fullName, age = 41))
       }
     }
   }

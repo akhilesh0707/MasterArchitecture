@@ -8,5 +8,7 @@ import kotlinx.serialization.json.Json
 @Serializable
 data class User(val id: String = "", val fullName: String = "", val email: String = "", val photo: String? = null)
 
-fun User.toJson() = Json.encodeToString(this)
-fun String.toUser(): User = Json.decodeFromString<User>(this)
+fun User.toJson() =
+  Json.encodeToString(this)
+fun String.toUser(): User =
+  Json.decodeFromString<User>(this)

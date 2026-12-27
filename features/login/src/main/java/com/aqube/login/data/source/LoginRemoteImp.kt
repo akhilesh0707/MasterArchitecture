@@ -2,11 +2,11 @@ package com.aqube.login.data.source
 
 import com.aqube.data.mapper.toDomain
 import com.aqube.data.source.NetworkDataSource
+import com.aqube.domain.model.User
 import com.aqube.domain.result.OutCome
 import com.aqube.login.data.mapper.LoginMapper
 import com.aqube.login.data.requests.LoginRequestBody
 import com.aqube.login.data.service.LoginServiceApi
-import com.aqube.domain.model.User
 
 class LoginRemoteImp(
   private val networkDataSource: NetworkDataSource<LoginServiceApi>,

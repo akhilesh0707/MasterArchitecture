@@ -30,7 +30,7 @@ fun SignUpScreen() {
   Surface(modifier = Modifier.fillMaxSize()) {
     Column(
       modifier = Modifier.padding(16.dp),
-      horizontalAlignment = Alignment.CenterHorizontally,
+      horizontalAlignment = Alignment.CenterHorizontally
     ) {
       OutlinedTextField(
         label = { Text(text = "UserName") },
