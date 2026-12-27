@@ -1,5 +1,6 @@
 package com.aqube.navigator.destinations
 
+import android.net.Uri
 import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
@@ -21,5 +22,5 @@ object HomeDestination : NavigationDestination {
   )
 
   fun createRoute(user: String, fullName: String, age: Int): String =
-    "$HOME_ROUTE/$user/$fullName/$age"
+    "$HOME_ROUTE/${Uri.encode(user)}/${Uri.encode(fullName)}/$age"
 }

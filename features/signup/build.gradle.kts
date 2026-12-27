@@ -6,6 +6,8 @@ import dependencies.dataModule
 import dependencies.debugDependencies
 import dependencies.domainModule
 import dependencies.hilt
+import dependencies.hiltCompose
+import dependencies.navigatorModule
 import dependencies.presentationModule
 import dependencies.retrofit
 import dependencies.room
@@ -22,13 +24,17 @@ android {
 }
 
 dependencies {
+  // Modules
   dataModule()
   domainModule()
   presentationModule()
+  navigatorModule()
+  // Dependencies
   androidX()
   androidUi()
   androidCompose()
   hilt()
+  hiltCompose()
   retrofit()
   room()
   coroutine()

@@ -21,6 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.aqube.navigator.viewmodel.AppNavigatorViewModel
 
 @Composable
 @Preview
@@ -29,6 +31,8 @@ fun SignUpScreen() {
   var password by remember { mutableStateOf("") }
   var confirmPassword by remember { mutableStateOf("") }
   var email by remember { mutableStateOf("") }
+
+  val appNavigatorViewModel: AppNavigatorViewModel = hiltViewModel()
 
   Surface(modifier = Modifier.fillMaxSize()) {
     Column(
@@ -80,7 +84,9 @@ fun SignUpScreen() {
       ) {
         Text(text = "Sign Up")
       }
-      TextButton(onClick = { }) {
+      TextButton(onClick = {
+        appNavigatorViewModel.popBackStack()
+      }) {
         Text(text = "If you have an account, Sign In Now!")
       }
     }
