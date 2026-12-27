@@ -19,6 +19,7 @@ fun DependencyHandler.androidUi() {
   implementation(Dependencies.ANDROIDX_ACTIVITY_KTX)
   implementation(Dependencies.GOOGLE_MATERIAL)
 }
+
 fun DependencyHandler.androidCompose() {
   implementation(Dependencies.COMPOSE_MATERIAL)
   implementation(Dependencies.COMPOSE_RUNTIME)
@@ -51,12 +52,12 @@ fun DependencyHandler.coroutine() {
 
 fun DependencyHandler.retrofit() {
   implementation(Dependencies.RETROFIT)
-  implementation(Dependencies.RETROFIT_GSON_CONVERTOR)
+  implementation(Dependencies.RETROFIT_GSON_CONVERTER)
 }
 
 fun DependencyHandler.okhttp() {
-  implementation(Dependencies.OKHTTTP)
-  implementation(Dependencies.OKHTTTP_LOGGING_INTERCEPTOR)
+  implementation(Dependencies.OKHTTP)
+  implementation(Dependencies.OKHTTP_LOGGING_INTERCEPTOR)
 }
 
 fun DependencyHandler.hilt() {
@@ -68,6 +69,19 @@ fun DependencyHandler.hilt() {
 
 fun DependencyHandler.hiltCompose() {
   implementation(Dependencies.HILT_NAVIGATION_COMPOSE)
+}
+
+fun DependencyHandler.navigationCompose() {
+  implementation(Dependencies.NAVIGATION_COMPOSE)
+}
+
+fun DependencyHandler.navigation() {
+  implementation(Dependencies.NAVIGATION_FRAGMENT_KTX)
+  implementation(Dependencies.NAVIGATION_UI_KTX)
+}
+
+fun DependencyHandler.gson() {
+  implementation(Dependencies.GOOGLE_GSON)
 }
 
 fun DependencyHandler.room() {
@@ -88,11 +102,10 @@ fun DependencyHandler.protobuf() {
   implementation(Dependencies.PROTOBUF_KOTLIN_LITE)
 }
 
-fun DependencyHandler.chucker(){
+fun DependencyHandler.chucker() {
   debugImplementation(Dependencies.CHUCKER_LIBRARY)
   releaseImplementation(Dependencies.CHUCKER_NO_OP)
 }
-
 
 // Core modules
 fun DependencyHandler.dataModule() = moduleImplementation(project(":core:data"))

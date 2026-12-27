@@ -28,12 +28,12 @@ object Dependencies {
   // Hilt Compose
   const val HILT_NAVIGATION_COMPOSE = "androidx.hilt:hilt-navigation-compose:${DependenciesVersion.HILT_COMPOSE}"
 
-  // Retrofit and OKHttps
+  // Retrofit and OkHttp
   const val RETROFIT = "com.squareup.retrofit2:retrofit:${DependenciesVersion.RETROFIT}"
-  const val RETROFIT_GSON_CONVERTOR =
+  const val RETROFIT_GSON_CONVERTER =
     "com.squareup.retrofit2:converter-gson:${DependenciesVersion.RETROFIT}"
-  const val OKHTTTP = "com.squareup.okhttp3:okhttp:${DependenciesVersion.OKHTTP}"
-  const val OKHTTTP_LOGGING_INTERCEPTOR =
+  const val OKHTTP = "com.squareup.okhttp3:okhttp:${DependenciesVersion.OKHTTP}"
+  const val OKHTTP_LOGGING_INTERCEPTOR =
     "com.squareup.okhttp3:logging-interceptor:${DependenciesVersion.OKHTTP}"
 
   // Room
@@ -50,6 +50,17 @@ object Dependencies {
     "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:${DependenciesVersion.COROUTINES}"
   const val COROUTINE_LIFECYCLE_VIEWMODEL =
     "androidx.lifecycle:lifecycle-viewmodel-ktx:${DependenciesVersion.LIFECYCLE_VIEWMODEL_KTX}"
+
+  // Navigation
+  const val NAVIGATION_FRAGMENT_KTX =
+    "androidx.navigation:navigation-fragment-ktx:${DependenciesVersion.NAVIGATION}"
+  const val NAVIGATION_UI_KTX =
+    "androidx.navigation:navigation-ui-ktx:${DependenciesVersion.NAVIGATION}"
+  const val NAVIGATION_COMPOSE =
+    "androidx.navigation:navigation-compose:${DependenciesVersion.NAVIGATION}"
+
+  // Gson
+  const val GOOGLE_GSON = "com.google.code.gson:gson:${DependenciesVersion.GSON}"
 
   // Jetpack DataStore (Replaces SharedPreferences)
   const val DATASTORE_PREFERENCES = "androidx.datastore:datastore-preferences:${DependenciesVersion.DATASTORE}"
