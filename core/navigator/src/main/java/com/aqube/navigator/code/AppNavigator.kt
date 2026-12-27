@@ -9,5 +9,4 @@ interface AppNavigator {
   fun popBackStack()
   fun navigate(destination: String, builder: NavOptionsBuilder.() -> Unit = { launchSingleTop = true }): Boolean
   val destinations: Flow<NavigatorEvent>
-
 }

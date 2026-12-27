@@ -9,6 +9,5 @@ import dagger.hilt.components.SingletonComponent
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class NavigatorModule {
-  abstract fun navigator(appNavigatorImp: AppNavigatorImp): AppNavigator
-
+  abstract fun navigator(appNavigatorImpl: AppNavigatorImp): AppNavigator
 }

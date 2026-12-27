@@ -37,7 +37,7 @@ import kotlinx.coroutines.flow.collectLatest
 fun LoginScreen(
   loginViewModel: LoginViewModel,
   onNavigateToMain: () -> Unit = {},
-  onNavigateToRegister: () -> Unit = {}
+  onNavigateToSignUp: () -> Unit = {}
 ) {
   val stateRenderer by loginViewModel.stateRendererFlow.collectAsStateWithLifecycle()
 
@@ -45,7 +45,7 @@ fun LoginScreen(
   LaunchedEffect(loginViewModel) {
     loginViewModel.viewOutput.collect { output ->
       when (output) {
-        is LoginOutput.NavigateToRegister -> onNavigateToRegister()
+        is LoginOutput.NavigateToSignUp -> onNavigateToSignUp()
       }
     }
   }
@@ -151,9 +151,9 @@ private fun LoginContent(viewState: LoginViewState, loginViewModel: LoginViewMod
 
       TextButton(
         modifier = Modifier.padding(top = 8.dp),
-        onClick = { loginViewModel.setInput(LoginInput.RegisterButtonClicked) }
+        onClick = { loginViewModel.setInput(LoginInput.SignUpButtonClicked) }
       ) {
-        Text(text = stringResource(id = R.string.register_button_label))
+        Text(text = stringResource(id = R.string.sign_up_button_label))
       }
     }
   }

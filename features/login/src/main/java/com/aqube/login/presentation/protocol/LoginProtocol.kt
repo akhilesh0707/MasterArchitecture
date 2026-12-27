@@ -6,11 +6,11 @@ sealed class LoginInput {
   data class UserNameUpdated(val username: String) : LoginInput()
   data class PasswordUpdated(val password: String) : LoginInput()
   object LoginButtonClicked : LoginInput()
-  object RegisterButtonClicked : LoginInput()
+  object SignUpButtonClicked : LoginInput()
 }
 
 sealed class LoginOutput {
-  object NavigateToRegister : LoginOutput()
+  object NavigateToSignUp : LoginOutput()
 }
 
 data class LoginViewState(
