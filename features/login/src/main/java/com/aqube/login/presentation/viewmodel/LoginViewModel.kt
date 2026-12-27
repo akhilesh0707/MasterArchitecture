@@ -2,7 +2,7 @@ package com.aqube.login.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aqube.login.domain.model.User
+import com.aqube.domain.model.User
 import com.aqube.login.domain.usecase.LoginUseCase
 import com.aqube.login.presentation.protocol.LoginInput
 import com.aqube.login.presentation.protocol.LoginOutput
