@@ -1,5 +1,7 @@
+import dependencies.androidX
 import dependencies.debugDependencies
 import dependencies.hilt
+import dependencies.navigation
 import dependencies.testDependencies
 import dependencies.testImpDependencies
 
@@ -13,6 +15,8 @@ android {
 }
 
 dependencies {
+  androidX()
+  navigation()
   hilt()
   testDependencies()
   testImpDependencies()

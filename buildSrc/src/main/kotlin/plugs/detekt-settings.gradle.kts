@@ -89,6 +89,7 @@ tasks.named("detekt") {
     dependsOn(":core:domain:detektBaseline")
     dependsOn(":core:presentation:detektBaseline")
     dependsOn(":core:datastore:detektBaseline")
+    dependsOn(":core:navigator:detektBaseline")
 }
 */
 
