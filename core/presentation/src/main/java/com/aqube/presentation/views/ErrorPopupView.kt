@@ -45,15 +45,12 @@ fun ErrorPopupView(errorMessage: ErrorMessage, retryAction: () -> Unit) {
       properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
       content = {
         Box(
-          modifier = Modifier
-            .padding(all = 16.dp)
-            .fillMaxSize(),
+          modifier = Modifier.fillMaxSize(),
           contentAlignment = Alignment.Center
         ) {
           Box(
             modifier = Modifier
               .aspectRatio(1f)
-              .padding(all = 16.dp)
               .fillMaxSize(0.8f)
               .background(
                 color = Color.White,
@@ -61,20 +58,22 @@ fun ErrorPopupView(errorMessage: ErrorMessage, retryAction: () -> Unit) {
               ),
             contentAlignment = Alignment.Center
           ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+              modifier = Modifier.padding(all = 16.dp),
+              horizontalAlignment = Alignment.CenterHorizontally
+            ) {
               Image(
-                modifier = Modifier.size(100.dp),
+                modifier = Modifier.size(150.dp),
                 painter = painterResource(R.drawable.ic_error),
                 contentDescription = "Error icon"
               )
               Text(
-                modifier = Modifier.padding(top = 60.dp, bottom = 16.dp),
+                modifier = Modifier.padding(bottom = 16.dp),
                 text = stringResource(R.string.cannot_proceed),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyMedium
               )
               Text(
-                modifier = Modifier.padding(bottom = 16.dp),
                 text = errorMessage.message,
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodySmall
@@ -85,7 +84,7 @@ fun ErrorPopupView(errorMessage: ErrorMessage, retryAction: () -> Unit) {
               ) {
                 Button(
                   modifier = Modifier
-                    .padding(8.dp)
+                    .padding(top = 16.dp, end = 8.dp)
                     .weight(1f),
                   onClick = { retryAction() }
                 ) {
@@ -93,7 +92,7 @@ fun ErrorPopupView(errorMessage: ErrorMessage, retryAction: () -> Unit) {
                 }
                 Button(
                   modifier = Modifier
-                    .padding(8.dp)
+                    .padding(top = 16.dp, start = 8.dp)
                     .weight(1f),
                   onClick = { dismissDialog() }
                 ) {
