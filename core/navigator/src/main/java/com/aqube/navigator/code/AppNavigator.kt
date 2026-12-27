@@ -1,4 +1,4 @@
-package com.aqube.navigator
+package com.aqube.navigator.code
 
 import androidx.navigation.NavOptionsBuilder
 import com.aqube.navigator.event.NavigatorEvent
